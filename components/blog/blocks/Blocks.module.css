@@ -1,0 +1,203 @@
+/* Khối nội dung bài viết — đặt trong .prose của PostArticle (đã có style p, h2–h4, ul/ol, table…). */
+
+.heading {
+  scroll-margin-top: 96px;
+}
+
+/* Trích dẫn kèm chú thích */
+.quote {
+  margin: 0;
+}
+.quote > figcaption {
+  font-size: 14px;
+  color: var(--fg-2);
+  margin-top: 8px;
+  padding-left: 21px;
+}
+.quote > figcaption::before {
+  content: '— ';
+}
+
+/* Ảnh */
+.image {
+  margin-inline: 0;
+}
+.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+.image > figcaption {
+  font-size: 14px;
+  color: var(--fg-2);
+  margin-top: 8px;
+}
+/* Ảnh "kéo rộng": vượt khung đọc 760px, tối đa 1040px, không tràn màn hình. */
+.stretched {
+  width: min(1040px, 100vw - 2 * var(--gutter));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding-left: 0;
+}
+.checklist li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 10px;
+  align-items: start;
+}
+.checklist li > :global(ul),
+.checklist li > :global(ol) {
+  grid-column: 2;
+}
+.checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.3em;
+  border: 1.5px solid var(--border-2, var(--fg-3));
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+}
+.checked .checkbox {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+.checked > span:last-of-type {
+  color: var(--fg-2);
+}
+
+/* Code (Shiki, hai theme bằng biến CSS) */
+.code {
+  margin-inline: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+.codeLang {
+  display: block;
+  padding: 10px 18px 0;
+  color: var(--fg-3, var(--fg-2));
+  text-transform: uppercase;
+}
+.codeBody :global(pre.shiki) {
+  margin: 0;
+  padding: 10px 18px 16px;
+  background: transparent !important;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.codeBody :global(pre.shiki code) {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.codeBody :global(.shiki span) {
+  color: var(--shiki-light);
+}
+:global([data-theme='dark']) .codeBody :global(.shiki span) {
+  color: var(--shiki-dark);
+}
+
+/* Bảng cuộn ngang trên màn hình hẹp */
+.tableWrap {
+  overflow-x: auto;
+}
+.tableWrap table {
+  display: table;
+  width: 100%;
+}
+
+/* Callout */
+.callout {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--callout, var(--info, #2f6fde));
+  background: color-mix(in oklab, var(--callout, #2f6fde) 9%, var(--surface-page));
+}
+.callout > svg {
+  margin-top: 3px;
+  color: var(--callout, #2f6fde);
+}
+.callout p {
+  margin: 0;
+}
+.calloutTitle {
+  font-weight: 600;
+  margin-bottom: 2px !important;
+}
+.info {
+  --callout: var(--info, #2f6fde);
+}
+.tip {
+  --callout: var(--success, #2e8b57);
+}
+.warning {
+  --callout: var(--warning, #c98a00);
+}
+.danger {
+  --callout: var(--danger, #c2410c);
+}
+
+/* Nhúng video/code */
+.embed {
+  margin-inline: 0;
+}
+.embedFrame {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+.embedFrame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.embed > figcaption {
+  font-size: 14px;
+  color: var(--fg-2);
+  margin-top: 8px;
+}
+
+/* Mục lục */
+.toc {
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-md);
+}
+.tocLabel {
+  margin-bottom: 10px;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.toc a {
+  color: inherit;
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+}
+.tocSub {
+  padding-left: 16px;
+  color: var(--fg-2);
+}
