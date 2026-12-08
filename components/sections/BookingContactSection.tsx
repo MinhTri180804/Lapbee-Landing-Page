@@ -34,12 +34,11 @@ export function BookingContactSection({ data, contact }: BookingContactSectionPr
     {
       icon: 'clock',
       label: data.hoursLabel,
-      // Chuỗi `hours` + bảng 7 ngày (openingHours null → chỉ chuỗi).
-      value: (
-        <>
-          {contact.hours}
-          <OpeningHoursTable hours={contact.openingHours} />
-        </>
+      // Có giờ từng ngày → bảng 7 ngày (đủ thông tin, không lặp chuỗi dài); null → chuỗi `hours`.
+      value: contact.openingHours ? (
+        <OpeningHoursTable hours={contact.openingHours} />
+      ) : (
+        contact.hours
       ),
     },
   ];

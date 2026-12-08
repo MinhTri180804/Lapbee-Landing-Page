@@ -61,7 +61,7 @@ describe('apiSource + mock server', () => {
     vi.stubEnv('API_BASE_URL', `${baseUrl}/public/v1`);
     const page = await homeWithHeroFromApi();
     expect(page.sections.hero.title).toBe('Máy hỏng,\nđã có LAPBEE.');
-    expect(page.sections.hero.eyebrow).toEqual({ text: expect.stringContaining('Đang nhận máy') });
+    expect(page.sections.hero.eyebrow).toEqual({ text: 'Đang nhận máy', withHours: true });
     expect(page.sections.hero.chip).toBeDefined();
     expect(page.sections.services.title).toBe('Dịch vụ'); // section khác vẫn static
   });

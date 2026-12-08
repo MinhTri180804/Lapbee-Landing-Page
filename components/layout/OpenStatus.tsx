@@ -1,42 +1,137 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
+import { Icon } from '@/components/ui/Icon';
 import { cx } from '@/components/ui/cx';
-import { isOpenAt, type OpeningHours } from '@/lib/opening-hours';
+import {
+  openingRows,
+  statusLine,
+  todayStatus,
+  type OpeningHours,
+  type TodayStatus,
+} from '@/lib/opening-hours';
 
 import styles from './OpenStatus.module.css';
 
 type OpenStatusProps = {
   hours: OpeningHours;
-  /** Chuỗi giờ để hiện, vd. "08:00 – 20:00, Thứ 2 – Chủ nhật". */
-  hoursLabel: string;
+  /** Nhãn khi đang mở (vd. eyebrow admin nhập); mặc định "Đang nhận máy". */
+  openLabel?: string;
+  /** Bảng chi tiết mở xuống dưới (mặc định) hay lên trên (vd. cuối menu mobile). */
+  placement?: 'bottom' | 'top';
   className?: string;
 };
 
-type Status = 'unknown' | 'open' | 'closed';
+/** Trễ khi rời chuột để kịp di từ icon sang bảng chi tiết. */
+const CLOSE_DELAY = 150;
 
 /**
- * "Đang nhận máy · 08:00 – 20:00, …" theo `hours.timezone` (giờ Việt Nam), giờ riêng từng ngày.
- * HTML tĩnh hiển thị "Giờ mở cửa" (đúng mọi lúc); trình duyệt cập nhật trạng thái thật sau khi tải
+ * Một dòng "Đang nhận máy · 08:00 – 20:00" theo khung giờ của HÔM NAY (giờ Việt Nam), kèm icon:
+ * rê chuột / focus / chạm vào icon → bảng 7 ngày, ngày nghỉ và lý do nghỉ.
+ * HTML tĩnh hiển thị "Giờ mở cửa" (đúng mọi lúc); trình duyệt tính trạng thái thật sau khi tải
  * và mỗi phút — trang vẫn là SSG, không phụ thuộc giờ lúc build.
  */
-export function OpenStatus({ hours, hoursLabel, className }: OpenStatusProps) {
-  const [status, setStatus] = useState<Status>('unknown');
+export function OpenStatus({ hours, openLabel, placement = 'bottom', className }: OpenStatusProps) {
+  const [status, setStatus] = useState<TodayStatus | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const panelId = useId();
+  const open = hovered || pinned;
 
   useEffect(() => {
-    const update = () => setStatus(isOpenAt(hours) ? 'open' : 'closed');
+    const update = () => setStatus(todayStatus(hours));
     update();
-    const timer = window.setInterval(update, 60_000);
-    return () => window.clearInterval(timer);
+    const id = window.setInterval(update, 60_000);
+    return () => window.clearInterval(id);
   }, [hours]);
 
-  const label =
-    status === 'open' ? 'Đang nhận máy' : status === 'closed' ? 'Đã đóng cửa' : 'Giờ mở cửa';
+  const close = useCallback(() => {
+    setHovered(false);
+    setPinned(false);
+  }, []);
+
+  // Esc hoặc chạm ra ngoài → đóng.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) close();
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
+  }, [open, close]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const enter = () => {
+    window.clearTimeout(timer.current);
+    setHovered(true);
+  };
+  const leave = () => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setHovered(false), CLOSE_DELAY);
+  };
+
+  const rows = openingRows(hours) ?? [];
+  const label = statusLine(status, openLabel?.trim() || undefined);
+
   return (
-    <p className={cx('lb-label', styles.status, className)}>
-      <span className={cx(styles.dot, status === 'open' && styles.live)} aria-hidden="true" />
-      <span>{[label, hoursLabel.trim()].filter(Boolean).join(' · ')}</span>
-    </p>
+    <div ref={rootRef} className={cx(styles.status, className)}>
+      <span className={cx(styles.dot, status?.open && styles.live)} aria-hidden="true" />
+      <span className="lb-label">{label}</span>
+      <button
+        type="button"
+        className={styles.trigger}
+        aria-label="Giờ mở cửa từng ngày"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setPinned((p) => !p)}
+        onMouseEnter={enter}
+        onMouseLeave={leave}
+        onFocus={enter}
+        onBlur={leave}
+      >
+        <Icon name="info" size={14} />
+      </button>
+      <div
+        id={panelId}
+        role="region"
+        aria-label="Giờ mở cửa từng ngày"
+        className={cx(styles.panel, placement === 'top' && styles.top)}
+        hidden={!open}
+        onMouseEnter={enter}
+        onMouseLeave={leave}
+      >
+        <p className={cx('lb-label', styles.panelTitle)}>Giờ mở cửa</p>
+        <ul className={styles.days}>
+          {rows.map((row) => {
+            const isToday = status?.day === row.day;
+            return (
+              <li
+                key={row.day}
+                className={cx(styles.day, isToday && styles.today)}
+                aria-current={isToday ? 'date' : undefined}
+              >
+                <span className={styles.dayLabel}>
+                  {row.label}
+                  {isToday && <span className={styles.todayTag}>Hôm nay</span>}
+                </span>
+                <span className={cx(styles.dayTime, !row.time && styles.closed)}>
+                  {row.time ?? 'Nghỉ'}
+                </span>
+                {row.closedReason && <span className={styles.reason}>{row.closedReason}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }

@@ -36,17 +36,20 @@ describe('GET /site → section landing', () => {
         withSettings({ showEyebrow: true, eyebrow: 'Đang nhận máy', hours, ...patch }).settings,
       );
 
-    it('bật → `${eyebrow} · ${hours}`', () => {
-      expect(eb({ eyebrowShowHours: true })).toEqual({ text: `Đang nhận máy · ${hours}` });
+    it('bật + hours có → kèm giờ (withHours)', () => {
+      expect(eb({ eyebrowShowHours: true })).toEqual({ text: 'Đang nhận máy', withHours: true });
     });
-    it('tắt → chỉ eyebrow', () => {
-      expect(eb({ eyebrowShowHours: false })).toEqual({ text: 'Đang nhận máy' });
+    it('tắt → chỉ chữ', () => {
+      expect(eb({ eyebrowShowHours: false })).toEqual({ text: 'Đang nhận máy', withHours: false });
     });
-    it('hours rỗng → chỉ eyebrow, không có " · "', () => {
-      expect(eb({ eyebrowShowHours: true, hours: '  ' })).toEqual({ text: 'Đang nhận máy' });
+    it('hours rỗng → không kèm giờ', () => {
+      expect(eb({ eyebrowShowHours: true, hours: '  ' })).toEqual({
+        text: 'Đang nhận máy',
+        withHours: false,
+      });
     });
-    it('eyebrow rỗng → chỉ hours; cả hai rỗng → null', () => {
-      expect(eb({ eyebrowShowHours: true, eyebrow: '' })).toEqual({ text: hours });
+    it('eyebrow rỗng → chỉ giờ; cả hai trống → null', () => {
+      expect(eb({ eyebrowShowHours: true, eyebrow: '' })).toEqual({ text: '', withHours: true });
       expect(eb({ eyebrowShowHours: true, eyebrow: '', hours: '' })).toBeNull();
       expect(eb({ eyebrowShowHours: false, eyebrow: '' })).toBeNull();
     });
@@ -84,7 +87,7 @@ describe('GET /site → section landing', () => {
     expect(hero.highlight).toBe('LAPBEE');
     expect(hero.lead).toBe('Lead từ admin');
     expect(hero.ctas).toEqual([expect.objectContaining({ label: 'Gọi ngay', href: '/dat-lich' })]);
-    expect(hero.eyebrow).toEqual({ text: 'Đang nhận máy · 08:00 – 20:00, Thứ 2 – Chủ nhật' });
+    expect(hero.eyebrow).toEqual({ text: 'Đang nhận máy', withHours: true });
     expect(hero.chip).toBeDefined(); // backend không có chip → giữ tĩnh
     expect(stats.items).toHaveLength(4);
     expect(services.items[0]).toMatchObject({ icon: 'laptop', description: expect.any(String) });

@@ -1,4 +1,5 @@
 .status {
+  position: relative;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -15,6 +16,110 @@
   box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 50%, transparent);
   animation: lb-pulse 2s infinite;
 }
+
+/* Icon mở bảng chi tiết — vùng chạm 28px, icon 14px. */
+.trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -7px 0 -7px -6px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  color: var(--fg-1);
+}
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 30;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 14px 10px;
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--fg-1);
+}
+.panel[hidden] {
+  display: none;
+}
+.top {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+.panelTitle {
+  margin: 0 0 8px;
+}
+.days {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  padding: 5px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-sm);
+}
+.today {
+  background: var(--surface-muted);
+}
+.dayLabel {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--fg-2);
+}
+.today .dayLabel {
+  color: var(--fg-1);
+  font-weight: var(--fw-semibold);
+}
+.todayTag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.dayTime {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.closed {
+  font-family: var(--font-body);
+  color: var(--fg-3);
+}
+.reason {
+  grid-column: 1 / -1;
+  font-size: var(--fs-13);
+  color: var(--fg-3);
+}
+
 @media (max-width: 560px) {
   .status {
     font-size: 11px;

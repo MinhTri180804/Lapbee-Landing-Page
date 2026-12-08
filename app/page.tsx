@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 
-import { OpenStatus } from '@/components/layout/OpenStatus';
-import { StatusText } from '@/components/layout/StatusText';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BusinessBandSection } from '@/components/sections/BusinessBandSection';
 import { HeroSection } from '@/components/sections/HeroSection';
@@ -33,16 +31,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={[organizationJsonLd(site, siteUrl), websiteJsonLd(site, siteUrl)]} />
-      <HeroSection
-        data={sections.hero}
-        liveStatus={
-          site.openingHours ? (
-            <OpenStatus hours={site.openingHours} hoursLabel={site.hours} />
-          ) : (
-            <StatusText text={site.hours} />
-          )
-        }
-      />
+      <HeroSection data={sections.hero} openingHours={site.openingHours} hoursLabel={site.hours} />
       <StatsSection data={sections.stats} />
       <ServicesSection data={sections.services} />
       <ProcessSection data={sections.process} />

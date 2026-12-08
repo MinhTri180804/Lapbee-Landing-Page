@@ -61,13 +61,18 @@ export function heroTitle(s: TSiteResponse['settings']): string | undefined {
 }
 
 /**
- * Eyebrow hero: `showEyebrow` tắt → null (ẩn). Bật → `eyebrow`, nối thêm ` · ${hours}` khi
- * `eyebrowShowHours` bật và `hours` khác rỗng; `eyebrow` rỗng → chỉ `hours`; cả hai rỗng → null.
+ * Eyebrow hero: `showEyebrow` tắt → null (ẩn). Bật → chữ `eyebrow` + `withHours` (kèm giờ khi
+ * `eyebrowShowHours` bật và `hours` khác rỗng); cả hai trống → null.
+ * Cách hiện giờ do HeroSection quyết: có `openingHours` → một dòng theo hôm nay
+ * ("Đang nhận máy · 08:00 – 20:00" + icon chi tiết 7 ngày); không có → `${eyebrow} · ${hours}`.
  */
-export function heroEyebrow(s: TSiteResponse['settings']): { text: string } | null {
+export function heroEyebrow(
+  s: TSiteResponse['settings'],
+): { text: string; withHours: boolean } | null {
   if (!s.showEyebrow) return null;
-  const parts = [s.eyebrow.trim(), s.eyebrowShowHours ? s.hours.trim() : ''].filter(Boolean);
-  return parts.length ? { text: parts.join(' · ') } : null;
+  const text = s.eyebrow.trim();
+  const withHours = s.eyebrowShowHours && !!s.hours.trim();
+  return text || withHours ? { text, withHours } : null;
 }
 
 export function pageOverridesFromSite(slug: PageSlug, site: TSiteResponse): PageOverrides {
@@ -96,7 +101,7 @@ export function pageOverridesFromSite(slug: PageSlug, site: TSiteResponse): Page
                   : null,
                 label: text(s.heroImageLabel, local.photo.label),
               },
-              // null = ẩn eyebrow; { text } = hiện đúng chữ admin nhập (kèm giờ nếu bật).
+              // null = ẩn eyebrow; { text, withHours } = chữ admin nhập (kèm giờ nếu bật).
               eyebrow: heroEyebrow(s),
             };
           },

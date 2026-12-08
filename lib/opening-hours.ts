@@ -81,3 +81,38 @@ export function openingRows(hours: OpeningHours | null | undefined): OpeningRow[
     closedReason: d.isOpen ? '' : d.closedReason.trim(),
   }));
 }
+
+export type TodayStatus = {
+  day: DayKey;
+  /** Đang trong giờ mở cửa. */
+  open: boolean;
+  /** Khung giờ hôm nay "08:00 – 20:00"; null khi hôm nay nghỉ. */
+  range: string | null;
+  /** Lý do nghỉ hôm nay (đã trim); rỗng khi mở cửa hoặc không ghi. */
+  closedReason: string;
+};
+
+/** Trạng thái hôm nay theo `hours.timezone`: mở/đóng + khung giờ của chính hôm nay. */
+export function todayStatus(hours: OpeningHours, date = new Date()): TodayStatus {
+  const { day } = localNow(hours.timezone, date);
+  const row = openingRows(hours)?.find((r) => r.day === day);
+  return {
+    day,
+    open: isOpenAt(hours, date),
+    range: row?.time ?? null,
+    closedReason: row?.closedReason ?? '',
+  };
+}
+
+/**
+ * Một dòng trạng thái theo hôm nay:
+ * - chưa biết (HTML tĩnh, trước khi trình duyệt tính) → "Giờ mở cửa";
+ * - đang mở → "`openLabel` · 08:00 – 20:00";
+ * - ngoài giờ → "Đã đóng cửa · 08:00 – 20:00";
+ * - hôm nay nghỉ → "Đã đóng cửa · Hôm nay nghỉ".
+ */
+export function statusLine(status: TodayStatus | null, openLabel = 'Đang nhận máy'): string {
+  if (!status) return 'Giờ mở cửa';
+  if (status.open) return `${openLabel} · ${status.range}`;
+  return `Đã đóng cửa · ${status.range ?? 'Hôm nay nghỉ'}`;
+}

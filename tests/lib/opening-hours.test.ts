@@ -6,6 +6,8 @@ import {
   isOpenAt,
   localNow,
   openingRows,
+  statusLine,
+  todayStatus,
   type OpeningDay,
   type OpeningHours,
 } from '@/lib/opening-hours';
@@ -183,5 +185,31 @@ describe('trạng thái mở/đóng theo giờ Việt Nam (UTC+7)', () => {
     expect(isOpenAt(odd, at('2026-12-07T01:06:00Z'))).toBe(false);
     expect(isOpenAt(odd, at('2026-12-07T01:07:00Z'))).toBe(true);
     expect(isOpenAt(odd, at('2026-12-07T12:53:00Z'))).toBe(false);
+  });
+});
+
+describe('dòng trạng thái theo hôm nay (todayStatus + statusLine)', () => {
+  const at = (iso: string) => new Date(iso);
+  const line = (iso: string, openLabel?: string) =>
+    statusLine(todayStatus(HOURS, at(iso)), openLabel);
+
+  it('chưa biết (HTML tĩnh) → "Giờ mở cửa"', () => {
+    expect(statusLine(null)).toBe('Giờ mở cửa');
+  });
+
+  it('đang mở → nhãn mở + khung giờ của chính hôm nay', () => {
+    expect(line('2026-12-07T03:00:00Z')).toBe('Đang nhận máy · 08:00 – 20:00'); // T2 10:00
+    expect(line('2026-12-12T03:00:00Z')).toBe('Đang nhận máy · 08:00 – 12:00'); // T7 10:00
+    expect(line('2026-12-07T03:00:00Z', 'Mở cửa')).toBe('Mở cửa · 08:00 – 20:00');
+  });
+
+  it('ngoài giờ → "Đã đóng cửa" + khung giờ hôm nay', () => {
+    expect(line('2026-12-12T06:00:00Z')).toBe('Đã đóng cửa · 08:00 – 12:00'); // T7 13:00
+  });
+
+  it('hôm nay nghỉ → "Đã đóng cửa · Hôm nay nghỉ" (lý do nằm ở bảng chi tiết)', () => {
+    const st = todayStatus(HOURS, at('2026-12-13T03:00:00Z')); // CN 10:00
+    expect(st).toEqual({ day: 'sun', open: false, range: null, closedReason: 'Nghỉ cuối tuần' });
+    expect(statusLine(st)).toBe('Đã đóng cửa · Hôm nay nghỉ');
   });
 });

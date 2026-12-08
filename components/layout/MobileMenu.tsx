@@ -150,7 +150,7 @@ export function MobileMenu({ nav, contact, cta }: MobileMenuProps) {
                 {contact.openingHours ? (
                   <OpenStatus
                     hours={contact.openingHours}
-                    hoursLabel={contact.hours}
+                    placement="top"
                     className={styles.status}
                   />
                 ) : (

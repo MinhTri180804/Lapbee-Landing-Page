@@ -7,6 +7,9 @@
   padding-bottom: clamp(40px, 5vw, 64px);
 }
 .eyebrow {
+  /* Nằm trên h1/lead (cũng có animation transform) để bảng giờ chi tiết không bị đè. */
+  position: relative;
+  z-index: 2;
   margin-bottom: 24px;
 }
 .title {
