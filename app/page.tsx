@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { OpenStatus } from '@/components/layout/OpenStatus';
+import { StatusText } from '@/components/layout/StatusText';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BusinessBandSection } from '@/components/sections/BusinessBandSection';
 import { HeroSection } from '@/components/sections/HeroSection';
@@ -14,7 +15,6 @@ import { getServerEnv } from '@/lib/env';
 import { routes } from '@/lib/routes';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonld';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { hoursRange } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent('home');
@@ -35,7 +35,13 @@ export default async function HomePage() {
       <JsonLd data={[organizationJsonLd(site, siteUrl), websiteJsonLd(site, siteUrl)]} />
       <HeroSection
         data={sections.hero}
-        liveStatus={<OpenStatus hours={site.openingHours} hoursLabel={hoursRange(site)} />}
+        liveStatus={
+          site.openingHours ? (
+            <OpenStatus hours={site.openingHours} hoursLabel={site.hours} />
+          ) : (
+            <StatusText text={site.hours} />
+          )
+        }
       />
       <StatsSection data={sections.stats} />
       <ServicesSection data={sections.services} />

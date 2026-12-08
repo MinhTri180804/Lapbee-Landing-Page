@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { staticSource } from '@/content/adapters/static';
 import {
+  heroEyebrow,
   heroTitle,
   pageOverridesFromSite,
   siteSettingsOverrides,
@@ -26,6 +27,45 @@ describe('GET /site → section landing', () => {
     expect(heroTitle(site.settings)).toBe('Máy hỏng,\nđã có LAPBEE.');
     expect(heroTitle(withSettings({ h1b: '' }).settings)).toBe('Máy hỏng,\nLAPBEE.');
     expect(heroTitle(withSettings({ h1a: '', h1b: '', h1hl: '' }).settings)).toBeUndefined();
+  });
+
+  describe('eyebrow hero + giờ (eyebrowShowHours)', () => {
+    const hours = '08:00 – 20:00, Thứ 2 – Chủ nhật';
+    const eb = (patch: Partial<TSiteResponse['settings']>) =>
+      heroEyebrow(
+        withSettings({ showEyebrow: true, eyebrow: 'Đang nhận máy', hours, ...patch }).settings,
+      );
+
+    it('bật → `${eyebrow} · ${hours}`', () => {
+      expect(eb({ eyebrowShowHours: true })).toEqual({ text: `Đang nhận máy · ${hours}` });
+    });
+    it('tắt → chỉ eyebrow', () => {
+      expect(eb({ eyebrowShowHours: false })).toEqual({ text: 'Đang nhận máy' });
+    });
+    it('hours rỗng → chỉ eyebrow, không có " · "', () => {
+      expect(eb({ eyebrowShowHours: true, hours: '  ' })).toEqual({ text: 'Đang nhận máy' });
+    });
+    it('eyebrow rỗng → chỉ hours; cả hai rỗng → null', () => {
+      expect(eb({ eyebrowShowHours: true, eyebrow: '' })).toEqual({ text: hours });
+      expect(eb({ eyebrowShowHours: true, eyebrow: '', hours: '' })).toBeNull();
+      expect(eb({ eyebrowShowHours: false, eyebrow: '' })).toBeNull();
+    });
+    it('showEyebrow=false → null dù eyebrowShowHours bật', () => {
+      expect(eb({ showEyebrow: false, eyebrowShowHours: true })).toBeNull();
+    });
+  });
+
+  describe('siteSettingsOverrides: openingHours', () => {
+    it('lấy đúng giá trị backend', () => {
+      const oh = siteSettingsOverrides(site).openingHours;
+      expect(oh?.timezone).toBe('Asia/Ho_Chi_Minh');
+      expect(oh?.days).toHaveLength(7);
+    });
+    it('null (chưa cấu hình) → null, không rơi về giờ tĩnh; hours vẫn giữ', () => {
+      const o = siteSettingsOverrides(withSettings({ openingHours: null, hours: 'Gọi trước' }));
+      expect(o).toHaveProperty('openingHours', null);
+      expect(o.hours).toBe('Gọi trước');
+    });
   });
 
   it('home: hero (nhãn CTA, giữ link tĩnh), eyebrow, số liệu, dịch vụ, SEO', async () => {
@@ -440,12 +480,13 @@ describe('GET /site → section landing', () => {
     expect(page.seo).toEqual((await staticPage('team')).seo);
   });
 
-  it('thông tin site: chỉ field không trống', () => {
+  it('thông tin site: chỉ field chữ không trống (+ openingHours của backend)', () => {
     expect(siteSettingsOverrides(withSettings({ email: '', phone: '0909' }))).toEqual({
       name: 'LAPBEE',
       phone: '0909',
       hours: '08:00 – 20:00, Thứ 2 – Chủ nhật',
       address: '123 Đường Mẫu, Quận 1, TP. Hồ Chí Minh',
+      openingHours: site.settings.openingHours,
     });
   });
 });

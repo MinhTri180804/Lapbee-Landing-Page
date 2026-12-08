@@ -60,6 +60,16 @@ export function heroTitle(s: TSiteResponse['settings']): string | undefined {
   return [line1, line2 && `${line2}.`].filter(Boolean).join('\n');
 }
 
+/**
+ * Eyebrow hero: `showEyebrow` tắt → null (ẩn). Bật → `eyebrow`, nối thêm ` · ${hours}` khi
+ * `eyebrowShowHours` bật và `hours` khác rỗng; `eyebrow` rỗng → chỉ `hours`; cả hai rỗng → null.
+ */
+export function heroEyebrow(s: TSiteResponse['settings']): { text: string } | null {
+  if (!s.showEyebrow) return null;
+  const parts = [s.eyebrow.trim(), s.eyebrowShowHours ? s.hours.trim() : ''].filter(Boolean);
+  return parts.length ? { text: parts.join(' · ') } : null;
+}
+
 export function pageOverridesFromSite(slug: PageSlug, site: TSiteResponse): PageOverrides {
   const s = site.settings;
   switch (slug) {
@@ -86,8 +96,8 @@ export function pageOverridesFromSite(slug: PageSlug, site: TSiteResponse): Page
                   : null,
                 label: text(s.heroImageLabel, local.photo.label),
               },
-              // null = ẩn eyebrow; { text } = hiện đúng chữ admin nhập.
-              eyebrow: s.showEyebrow && nonEmpty(s.eyebrow) ? { text: s.eyebrow.trim() } : null,
+              // null = ẩn eyebrow; { text } = hiện đúng chữ admin nhập (kèm giờ nếu bật).
+              eyebrow: heroEyebrow(s),
             };
           },
           stats: (local) => {
@@ -234,7 +244,11 @@ export function pageOverridesFromSite(slug: PageSlug, site: TSiteResponse): Page
   }
 }
 
-/** Thông tin chung lấy từ backend (field trống → giữ bản tĩnh). Giờ mở cửa dạng cấu trúc vẫn tĩnh. */
+/**
+ * Thông tin chung lấy từ backend (chữ trống → giữ bản tĩnh).
+ * `openingHours` lấy đúng giá trị backend, kể cả null (admin chưa cấu hình → không hiện bảng ngày
+ * / trạng thái): không rơi về giờ tĩnh, tránh mâu thuẫn với chuỗi `hours` admin tự gõ.
+ */
 export function siteSettingsOverrides(site: TSiteResponse): Partial<TSiteSettings> {
   const s = site.settings;
   const entries = {
@@ -244,5 +258,8 @@ export function siteSettingsOverrides(site: TSiteResponse): Partial<TSiteSetting
     hours: nonEmpty(s.hours),
     address: nonEmpty(s.address),
   };
-  return Object.fromEntries(Object.entries(entries).filter(([, v]) => v !== undefined));
+  return {
+    ...Object.fromEntries(Object.entries(entries).filter(([, v]) => v !== undefined)),
+    openingHours: s.openingHours,
+  };
 }

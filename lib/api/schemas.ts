@@ -1,7 +1,9 @@
 import { z } from 'zod';
 
+import { DAYS } from '@/lib/opening-hours';
+
 /**
- * Schema response của backend `/public/v1` — theo `lapbee-backend/openapi.json` 1.8.0
+ * Schema response của backend `/public/v1` — theo `lapbee-backend/openapi.json` 1.9.1
  * (backend là nguồn sự thật; tài liệu bàn giao: docs/PLAN.md GĐ8).
  * Mọi response đều qua zod: sai cấu trúc → `apiGet` throw, không render nửa vời.
  *
@@ -34,17 +36,39 @@ export const PostCategory = z.object({
 
 /* ───────────────────────── GET /site ───────────────────────── */
 
+/** Một ngày trong `openingHours` (backend đã điền sẵn giờ và lý do). */
+export const OpeningDay = z.object({
+  day: z.enum(DAYS),
+  isOpen: z.boolean(),
+  /** "HH:MM" (phút bất kỳ, `close > open`); null khi nghỉ. */
+  open: z.string().nullable(),
+  close: z.string().nullable(),
+  /** Rỗng khi mở cửa hoặc không ghi lý do. */
+  closedReason: z.string(),
+});
+
+/** Giờ hoạt động từng ngày; `timezone` luôn `Asia/Ho_Chi_Minh`; đúng 7 ngày mon → sun. */
+export const OpeningHours = z.object({
+  timezone: z.string(),
+  days: z.array(OpeningDay).length(7),
+});
+
 export const SiteResponse = z.object({
   settings: z.object({
     name: z.string(),
     phone: z.string(),
     email: z.string(),
+    /** Chuỗi sẵn để hiện: admin tự gõ, hoặc backend tự sinh từ `openingHours`; rỗng khi chưa cấu hình. */
     hours: z.string(),
+    /** null khi admin chưa cấu hình → không hiện bảng ngày / trạng thái. */
+    openingHours: OpeningHours.nullable(),
     address: z.string(),
     seoTitle: z.string(),
     seoDesc: z.string(),
     showEyebrow: z.boolean(),
     eyebrow: z.string(),
+    /** Nối `hours` vào sau `eyebrow`: `${eyebrow} · ${hours}`. */
+    eyebrowShowHours: z.boolean(),
     /** Tiêu đề hero: dòng 1, dòng 2 (trước từ tô vàng), từ tô vàng. */
     h1a: z.string(),
     h1b: z.string(),

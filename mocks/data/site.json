@@ -4,11 +4,66 @@
     "phone": "1900 0000",
     "email": "hotro@lapbee.example",
     "hours": "08:00 – 20:00, Thứ 2 – Chủ nhật",
+    "openingHours": {
+      "timezone": "Asia/Ho_Chi_Minh",
+      "days": [
+        {
+          "day": "mon",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        },
+        {
+          "day": "tue",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        },
+        {
+          "day": "wed",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        },
+        {
+          "day": "thu",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        },
+        {
+          "day": "fri",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        },
+        {
+          "day": "sat",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        },
+        {
+          "day": "sun",
+          "isOpen": true,
+          "open": "08:00",
+          "close": "20:00",
+          "closedReason": ""
+        }
+      ]
+    },
     "address": "123 Đường Mẫu, Quận 1, TP. Hồ Chí Minh",
     "seoTitle": "LAPBEE — Trung tâm sửa chữa máy tính từ 2012",
     "seoDesc": "Sửa laptop, MacBook, PC, cứu dữ liệu và bảo trì IT cho doanh nghiệp. Kiểm tra, báo giá miễn phí, bảo hành bằng văn bản.",
     "showEyebrow": true,
-    "eyebrow": "Đang nhận máy · 08:00 – 20:00, Thứ 2 – Chủ nhật",
+    "eyebrow": "Đang nhận máy",
+    "eyebrowShowHours": true,
     "h1a": "Máy hỏng,",
     "h1b": "đã có",
     "h1hl": "LAPBEE",

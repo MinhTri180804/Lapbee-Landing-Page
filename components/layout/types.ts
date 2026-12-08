@@ -1,3 +1,5 @@
+import type { OpeningHours } from '@/lib/opening-hours';
+
 /** Kiểu props dùng chung cho layout. Schema zod tương ứng (SiteSettings) đặt ở content layer — GĐ3. */
 
 export type NavItem = {
@@ -15,8 +17,8 @@ export type ContactInfo = {
   mapUrl: string;
   /** vd. "08:00 – 20:00, Thứ 2 – Chủ nhật". */
   hours: string;
-  /** Giờ mở cửa có cấu trúc → trạng thái "Đang nhận máy" trong menu mobile. */
-  openingHours?: { days: readonly string[]; opens: string; closes: string };
+  /** Giờ từng ngày → trạng thái "Đang nhận máy" (menu mobile) và bảng 7 ngày; null = không có. */
+  openingHours: OpeningHours | null;
 };
 
 export type CtaLink = {

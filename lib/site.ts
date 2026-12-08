@@ -11,7 +11,3 @@ export function toContactInfo(site: SiteSettings): ContactInfo {
     openingHours: site.openingHours,
   };
 }
-
-/** "08:00 – 20:00" từ giờ mở cửa có cấu trúc. */
-export const hoursRange = (site: SiteSettings) =>
-  `${site.openingHours.opens} – ${site.openingHours.closes}`;

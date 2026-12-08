@@ -1,18 +1,33 @@
 import { z } from 'zod';
 
+import { DAYS } from '@/lib/opening-hours';
+
 import { Href, Text } from './common';
 
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Giờ dạng HH:mm');
 
-export const DayOfWeek = z.enum([
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-]);
+const OpeningDay = z
+  .object({
+    day: z.enum(DAYS),
+    isOpen: z.boolean(),
+    open: Time.nullable(),
+    close: Time.nullable(),
+    closedReason: z.string(),
+  })
+  .refine((d) => (d.isOpen ? !!d.open && !!d.close && d.open < d.close : !d.open && !d.close), {
+    message: 'Ngày mở cửa cần open < close; ngày nghỉ có open/close là null',
+  });
+
+/** Giờ hoạt động từng ngày (cùng hình dạng `openingHours` của backend). */
+export const OpeningHours = z.object({
+  timezone: z.string().min(1),
+  days: z
+    .array(OpeningDay)
+    .length(7)
+    .refine((days) => days.every((d, i) => d.day === DAYS[i]), {
+      message: 'Đúng 7 ngày theo thứ tự Thứ 2 → Chủ nhật',
+    }),
+});
 
 export const NavItem = z.object({
   href: Href,
@@ -37,14 +52,11 @@ export const SiteSettings = z.object({
   mapUrl: Href,
   /** Hiển thị, vd. "08:00 – 20:00, Thứ 2 – Chủ nhật". */
   hours: Text,
-  /** Dạng có cấu trúc: trạng thái "Đang nhận máy" (client) và JSON-LD. Múi giờ Asia/Ho_Chi_Minh. */
-  openingHours: z
-    .object({
-      days: z.array(DayOfWeek).min(1),
-      opens: Time,
-      closes: Time,
-    })
-    .refine((h) => h.opens < h.closes, { message: 'opens phải trước closes' }),
+  /**
+   * Giờ từng ngày → trạng thái "Đang nhận máy" (client) và bảng 7 ngày. null = không có dữ liệu
+   * có cấu trúc (admin chưa cấu hình) → chỉ hiện `hours`.
+   */
+  openingHours: OpeningHours.nullable(),
   nav: z.array(NavItem).min(1).max(8),
   /** CTA chính ở header/menu, vd. "Đặt lịch sửa". */
   cta: z.object({ label: Text, href: Href }),
