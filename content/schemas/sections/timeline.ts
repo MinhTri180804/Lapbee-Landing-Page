@@ -11,10 +11,13 @@ export const TimelineSection = z.object({
       z.object({
         year: z.string().regex(/^\d{4}$/, 'year dạng YYYY'),
         title: Text,
-        body: Text,
+        /** Admin không bắt buộc đoạn mô tả. */
+        body: Text.optional(),
         photos: z.array(Photo).max(12).default([]),
-        quote: z.object({ text: Text, author: Text, role: Text }).optional(),
+        /** Admin chỉ bắt buộc nội dung trích dẫn; người nói / vai trò có thể trống. */
+        quote: z.object({ text: Text, author: Text.optional(), role: Text.optional() }).optional(),
       }),
     )
-    .min(1),
+    // Rỗng được (admin chưa có mốc nào) → không render dòng thời gian.
+    .max(50),
 });

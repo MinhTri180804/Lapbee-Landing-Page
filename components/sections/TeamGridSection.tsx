@@ -5,16 +5,17 @@ import styles from './TeamGridSection.module.css';
 
 type TeamGridSectionProps = { data: SectionData<'team', 'members'> };
 
-/** Lưới thành viên: chân dung, tên, năm gia nhập, vai trò. */
+/** Lưới thành viên: chân dung, tên, năm gia nhập, vai trò, giới thiệu ngắn (nếu có). Rỗng → không render. */
 export function TeamGridSection({ data }: TeamGridSectionProps) {
+  if (data.members.length === 0) return null;
   return (
     <section className="lb-container" aria-labelledby="members-title">
       <h2 id="members-title" className="lb-sr-only">
         {data.heading}
       </h2>
       <ul className={`lb-grid-4 ${styles.grid}`}>
-        {data.members.map((m) => (
-          <li key={m.name} className={styles.member} data-reveal="">
+        {data.members.map((m, i) => (
+          <li key={`${i}-${m.name}`} className={styles.member} data-reveal="">
             <PhotoFrame
               image={m.photo}
               label="CHÂN DUNG"
@@ -27,7 +28,8 @@ export function TeamGridSection({ data }: TeamGridSectionProps) {
                 {m.since}
               </span>
             </div>
-            <p className={styles.role}>{m.role}</p>
+            {m.role && <p className={styles.role}>{m.role}</p>}
+            {m.bio && <p className={styles.bio}>{m.bio}</p>}
           </li>
         ))}
       </ul>

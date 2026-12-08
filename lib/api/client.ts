@@ -12,6 +12,7 @@ import {
   ApiTimeoutError,
 } from './errors';
 import { inlineMockResponse } from './inline-mock';
+import { Problem } from './schemas';
 import { DEFAULT_REVALIDATE_SECONDS } from './tags';
 
 export type ApiGetOptions<T> = {
@@ -62,7 +63,14 @@ export async function apiGet<T>(path: string, options: ApiGetOptions<T>): Promis
     // Không log: 404 là tình huống bình thường (bài viết không tồn tại).
     throw new ApiNotFoundError(`Không tìm thấy: ${url}`, url);
   }
-  if (!response.ok) throw logged(new ApiHttpError(response.status, url));
+  if (!response.ok) {
+    throw logged(
+      new ApiHttpError(response.status, url, {
+        code: await problemCode(response),
+        retryAfter: response.headers.get('retry-after') ?? undefined,
+      }),
+    );
+  }
 
   let json: unknown;
   try {
@@ -83,6 +91,15 @@ export async function apiGet<T>(path: string, options: ApiGetOptions<T>): Promis
     );
   }
   return parsed.data;
+}
+
+/** `code` của lỗi RFC 9457 (401 UNAUTHENTICATED, 429 RATE_LIMITED…), nếu body đúng dạng. */
+async function problemCode(response: Response): Promise<string | undefined> {
+  try {
+    return Problem.safeParse(await response.json()).data?.code;
+  } catch {
+    return undefined;
+  }
 }
 
 /** fetch tới backend kèm timeout; lỗi mạng/timeout → ApiNetworkError / ApiTimeoutError (đã log). */

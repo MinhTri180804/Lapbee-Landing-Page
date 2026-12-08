@@ -34,8 +34,8 @@ export function BusinessBandSection({ data, phone }: BusinessBandSectionProps) {
           </div>
         </div>
         <ul className={styles.list}>
-          {data.points.map((point) => (
-            <li key={point} data-reveal="">
+          {data.points.map((point, i) => (
+            <li key={i} data-reveal="">
               <Icon name="check" size={18} className={styles.check} />
               {point}
             </li>

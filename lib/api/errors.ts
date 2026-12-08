@@ -23,9 +23,18 @@ export class ApiNotFoundError extends ApiError {
 export class ApiHttpError extends ApiError {
   override name = 'ApiHttpError';
   readonly status: number;
-  constructor(status: number, url: string) {
-    super(`Backend trả HTTP ${status}: ${url}`, url);
+  /** `code` trong body `application/problem+json` (vd. UNAUTHENTICATED, RATE_LIMITED). */
+  readonly code: string | undefined;
+  constructor(status: number, url: string, details: { code?: string; retryAfter?: string } = {}) {
+    const extra = [
+      details.code && `code=${details.code}`,
+      details.retryAfter && `retry-after=${details.retryAfter}`,
+    ]
+      .filter(Boolean)
+      .join(' ');
+    super(`Backend trả HTTP ${status}${extra ? ` (${extra})` : ''}: ${url}`, url);
     this.status = status;
+    this.code = details.code;
   }
 }
 

@@ -30,8 +30,8 @@ export function TimelineGallery({ photos }: { photos: PhotoData[] }) {
   return (
     <div className={styles.gallery} role="region" aria-label={`Thư viện ${photos.length} ảnh`}>
       <ul className={styles.galleryTrack} ref={trackRef} onScroll={onScroll} tabIndex={0}>
-        {photos.map((p) => (
-          <li key={p.label}>
+        {photos.map((p, i) => (
+          <li key={`${i}-${p.label}`}>
             <PhotoFrame
               image={p.image}
               label={p.label}

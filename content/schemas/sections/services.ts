@@ -14,11 +14,12 @@ export const ServicesSection = z.object({
       z.object({
         icon: IconName,
         title: Text,
-        description: Text,
+        /** Admin không bắt buộc mô tả / thời gian → không có thì không hiển thị. */
+        description: Text.optional(),
         /** Nhãn mono thời gian, vd. "Từ 1 giờ". */
-        time: Text,
+        time: Text.optional(),
       }),
     )
-    .min(1)
-    .max(12),
+    // Rỗng được (admin ẩn hết) → không render section.
+    .max(24),
 });

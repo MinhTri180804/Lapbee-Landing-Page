@@ -4,18 +4,18 @@
  *
  *   node mocks/server.mjs                 # cổng 4010 (MOCK_PORT để đổi; 0 = cổng ngẫu nhiên)
  *
- * Endpoint (hợp đồng: docs/CONTENT_LAYER.md, mục 7 của brief):
- *   GET  /health                → { ok: true }
- *   GET  /pages/:slug           → mocks/data/pages/<slug>.json, 404 nếu không có
- *   GET  /site                  → mocks/data/site.json, 404 nếu không có
- *   GET  /posts?page=&limit=&category=&q=  → { items: PostSummary[], page, totalPages, total }
- *   GET  /posts/slugs           → { items: { slug, updatedAt }[] } (chỉ bài published)
- *   GET  /posts/:slug           → Post (kể cả bài draft — frontend phải tự 404), 404 nếu không có
- *   GET  /categories            → { items: { slug, name, count }[] } (đếm bài published)
- *   GET  /images/<file>.webp    → ảnh trong mocks/data/images/
+ * Mô phỏng backend `/public/v1` (lapbee-backend OpenAPI 1.8.0). API_BASE_URL = http://localhost:4010/public/v1
+ *   GET  /health                          → { ok: true }
+ *   GET  /public/v1/site                  → mocks/data/site.json (404 NOT_FOUND nếu không có file)
+ *   GET  /public/v1/categories            → { items: { id, slug, name, description, count }[] }
+ *   GET  /public/v1/posts?cat=&q=&page=&perPage=  → { items, total, page, perPage, totalPages }
+ *   GET  /public/v1/posts/slugs           → { items: { slug, updatedAt, noindex }[] }
+ *   GET  /public/v1/posts/:slug           → Post (khối nội dung); bài không published → 404
+ *   GET  /images/<file>.webp              → ảnh trong mocks/data/images/
+ * Lỗi: application/problem+json `{ type, title, status, code, detail }` như backend. Không kiểm token.
  *
- * Dữ liệu mẫu đặc biệt trong posts.json: `chuan-bi-gi-truoc-khi-mang-may-di-sua` (markdown),
- * `mau-kiem-tra-sanitize-html` (HTML độc hại để thử sanitize), `ban-nhap-chua-dang` (draft).
+ * Dữ liệu mẫu đặc biệt trong posts.json: `chuan-bi-gi-truoc-khi-mang-may-di-sua` (đủ 10 loại khối),
+ * `mau-kiem-tra-sanitize-html` (HTML độc hại, noindex), `ban-nhap-chua-dang` (draft → 404).
  *
  * Giả lập sự cố (dùng để kiểm tra "API lỗi → giữ cache cũ"):
  *   MOCK_FAIL=500|timeout|bad-schema|down   khi khởi động, hoặc lúc đang chạy:
@@ -42,7 +42,8 @@ let failMode = FAIL_MODES.has(process.env.MOCK_FAIL ?? '') ? process.env.MOCK_FA
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function send(res, status, body) {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  const type = status >= 400 ? 'application/problem+json' : 'application/json';
+  res.writeHead(status, { 'Content-Type': `${type}; charset=utf-8` });
   res.end(JSON.stringify(body));
 }
 
@@ -80,8 +81,16 @@ async function route(req, res, url) {
     return;
   }
   if (failMode === 'timeout') return; // không bao giờ trả lời
-  if (failMode === '500') return send(res, 500, { error: 'Mock lỗi 500' });
-  if (failMode === 'bad-schema') return send(res, 200, { sections: { hero: { title: 42 } } });
+  if (failMode === '500') {
+    return send(res, 500, {
+      type: 'about:blank',
+      title: 'INTERNAL',
+      status: 500,
+      code: 'INTERNAL',
+      detail: 'Mock lỗi 500',
+    });
+  }
+  if (failMode === 'bad-schema') return send(res, 200, { items: 42, settings: null });
 
   const image = url.pathname.match(/^\/images\/([a-z0-9-]+\.webp)$/);
   if (image) {
@@ -93,9 +102,20 @@ async function route(req, res, url) {
       return send(res, 404, { error: 'Not found' });
     }
   }
-  // Ảnh: URL tuyệt đối theo origin client đã gọi (như backend thật trả URL CDN).
+  const PREFIX = '/public/v1';
+  if (!url.pathname.startsWith(`${PREFIX}/`)) {
+    return send(res, 404, {
+      type: 'about:blank',
+      title: 'NOT_FOUND',
+      status: 404,
+      code: 'NOT_FOUND',
+      detail: 'Không tìm thấy.',
+    });
+  }
+  const route = new URL(url.pathname.slice(PREFIX.length) + url.search, 'http://mock');
+  // Ảnh: URL tuyệt đối theo origin client đã gọi (như backend thật trả URL CDN / media-files).
   const origin = `http://${req.headers.host ?? `127.0.0.1:${PORT}`}`;
-  const { status, body } = await handle(url, (path) => `${origin}${path}`);
+  const { status, body } = await handle(route, (path) => `${origin}${path}`);
   return send(res, status, body);
 }
 

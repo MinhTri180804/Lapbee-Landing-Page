@@ -1,11 +1,24 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { JsonLd } from '@/components/seo/JsonLd';
+import type * as ContentModule from '@/content';
 import { getSiteSettings } from '@/content';
 import type { TPost } from '@/lib/api/schemas';
 import { articleJsonLd, breadcrumbJsonLd, organizationJsonLd } from '@/lib/seo/jsonld';
 import { buildMetadata, DEFAULT_OG_IMAGE } from '@/lib/seo/metadata';
+
+// Thông tin site lấy từ nội dung tĩnh (không gọi backend trong test).
+vi.mock('@/content', async (importOriginal) => {
+  const original = await importOriginal<typeof ContentModule>();
+  const { staticSource } = await import('@/content/adapters/static');
+  const { resolveSiteSettings } = await import('@/content/resolve');
+  return {
+    ...original,
+    getSiteSettings: () =>
+      resolveSiteSettings('static', { staticSource, apiSource: undefined as never }),
+  };
+});
 
 const seo = { title: 'Đội ngũ', description: 'Mô tả' };
 
@@ -74,24 +87,55 @@ describe('JSON-LD', () => {
       slug: 'a',
       title: 'A',
       excerpt: 'e',
-      cover: { url: 'https://cdn.x.vn/c.webp', width: 1, height: 1, alt: '' },
+      date: null,
       featured: false,
+      kw: '',
+      category: { slug: 'tin-tuc', name: 'Tin tức' },
+      cover: { url: 'https://cdn.x.vn/c.webp', width: 1, height: 1, alt: '' },
+      readingMinutes: 1,
       publishedAt: '2026-01-01T00:00:00Z',
       updatedAt: '2026-01-02T00:00:00Z',
-      content: '',
-      contentFormat: 'html',
-      seo: { title: 'A', description: 'd' },
-      status: 'published',
+      content: { schemaVersion: 1, blocks: [] },
+      seo: { title: 'A', description: 'd', noindex: false },
     } satisfies TPost;
     expect(articleJsonLd(post, site, 'https://lapbee.vn', 'Đội kỹ thuật')).toMatchObject({
       '@type': 'Article',
       mainEntityOfPage: { '@id': 'https://lapbee.vn/bai-dang/a' },
       image: ['https://cdn.x.vn/c.webp'],
+      articleSection: 'Tin tức',
       dateModified: '2026-01-02T00:00:00Z',
     });
     const crumbs = breadcrumbJsonLd([{ name: 'Trang chủ', path: '/' }], 'https://lapbee.vn');
     expect(crumbs.itemListElement).toEqual([
       { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://lapbee.vn/' },
     ]);
+  });
+});
+
+describe('Article không có ảnh bìa', () => {
+  it('dùng ảnh OG mặc định của site', async () => {
+    const site = await getSiteSettings();
+    const ld = articleJsonLd(
+      {
+        slug: 'b',
+        title: 'B',
+        excerpt: 'e',
+        date: null,
+        featured: false,
+        kw: '',
+        category: { slug: 'tin-tuc', name: 'Tin tức' },
+        cover: null,
+        readingMinutes: 1,
+        publishedAt: '2026-01-01T00:00:00Z',
+        updatedAt: '2026-01-01T00:00:00Z',
+        content: { schemaVersion: 1, blocks: [] },
+        seo: { title: 'B', description: '', noindex: false },
+      },
+      site,
+      'https://lapbee.vn',
+      'Đội',
+    );
+    expect(ld.image).toEqual(['https://lapbee.vn/og-default.png']);
+    expect(ld.description).toBe('e');
   });
 });

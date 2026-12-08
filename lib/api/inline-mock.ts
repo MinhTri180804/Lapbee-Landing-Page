@@ -1,7 +1,7 @@
 import 'server-only';
 
-import homePage from '@/mocks/data/pages/home.json';
 import posts from '@/mocks/data/posts.json';
+import site from '@/mocks/data/site.json';
 import { createMockHandler } from '@/mocks/handler.mjs';
 
 /**
@@ -14,13 +14,18 @@ import { createMockHandler } from '@/mocks/handler.mjs';
  */
 const DATA: Record<string, unknown> = {
   'posts.json': posts,
-  'pages/home.json': homePage,
+  'site.json': site,
 };
 
 const handle = createMockHandler({ load: async (path) => DATA[path] });
 
+/** `url` là URL đầy đủ của API (vd. http://localhost:4010/public/v1/posts?…); bỏ tiền tố /public/v1. */
 export async function inlineMockResponse(url: URL): Promise<Response> {
-  const { status, body } = await handle(url, (path) => `/mock${path}`);
+  const route = new URL(
+    url.pathname.replace(/^.*?\/public\/v1(?=\/)/, '') + url.search,
+    url.origin,
+  );
+  const { status, body } = await handle(route, (path) => `/mock${path}`);
   return new Response(JSON.stringify(body), {
     status,
     headers: { 'Content-Type': 'application/json; charset=utf-8' },

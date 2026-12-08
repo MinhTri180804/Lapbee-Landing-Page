@@ -75,7 +75,7 @@ export function TimelineRail({ items }: { items: RailItem[] }) {
         <div className={styles.railInner}>
           <ol className={styles.rail} ref={railRef}>
             {items.map((item, i) => (
-              <li key={item.year}>
+              <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => onClick(e, item.id)}

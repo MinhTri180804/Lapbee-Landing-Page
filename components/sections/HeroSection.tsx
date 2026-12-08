@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 
 import type { SectionData } from '@/content';
+import { StatusText } from '@/components/layout/StatusText';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { MultilineText } from '@/components/ui/MultilineText';
 import { PhotoFrame } from '@/components/ui/PhotoFrame';
@@ -9,20 +10,29 @@ import styles from './HeroSection.module.css';
 
 type HeroSectionProps = {
   data: SectionData<'home', 'hero'>;
-  /** Dòng trạng thái phía trên tiêu đề (vd. `<OpenStatus />`). */
-  eyebrow: ReactNode;
+  /**
+   * Trạng thái mở cửa tự động (vd. `<OpenStatus />`) — chỉ dùng khi dữ liệu không khai báo `eyebrow`.
+   * `data.eyebrow = null` → ẩn; `{ text }` → hiện chữ đó (admin nhập).
+   */
+  liveStatus: ReactNode;
 };
 
 const delay = (d: number) => ({ '--d': d }) as CSSProperties;
 
 /** Hero trang chủ — chứa h1 của trang. */
-export function HeroSection({ data, eyebrow }: HeroSectionProps) {
+export function HeroSection({ data, liveStatus }: HeroSectionProps) {
+  const eyebrow =
+    data.eyebrow === undefined
+      ? liveStatus
+      : data.eyebrow && <StatusText text={data.eyebrow.text} />;
   return (
     <section className={`lb-container ${styles.hero}`} aria-labelledby="hero-title">
       <div className="lb-enter">
-        <div className={styles.eyebrow} style={delay(0)}>
-          {eyebrow}
-        </div>
+        {eyebrow && (
+          <div className={styles.eyebrow} style={delay(0)}>
+            {eyebrow}
+          </div>
+        )}
         <h1 id="hero-title" className={styles.title} style={delay(1)}>
           <MultilineText
             text={data.title}

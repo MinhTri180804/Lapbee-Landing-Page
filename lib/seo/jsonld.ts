@@ -2,6 +2,8 @@ import type { SiteSettings } from '@/content';
 import type { TPost } from '@/lib/api/schemas';
 import { routes } from '@/lib/routes';
 
+import { DEFAULT_OG_IMAGE } from './og';
+
 /**
  * Dữ liệu có cấu trúc (schema.org, JSON-LD). Hàm thuần: nhận dữ liệu + SITE_URL, trả object.
  * `@id` cố định (`<site>/#organization`, `<site>/#website`) để các trang tham chiếu cùng một thực thể.
@@ -77,12 +79,13 @@ export function articleJsonLd(
     '@id': `${url}#article`,
     headline: post.title,
     description: post.seo.description || post.excerpt,
-    image: [abs(post.seo.ogImage ?? post.cover.url, siteUrl)],
+    // Không có ảnh bìa → ảnh OG mặc định của site.
+    image: [abs(post.cover?.url ?? DEFAULT_OG_IMAGE.url, siteUrl)],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: 'vi-VN',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    ...(post.category ? { articleSection: post.category.name } : {}),
+    articleSection: post.category.name,
     author: { '@type': 'Organization', name: author, url: abs(routes.team(), siteUrl) },
     publisher: {
       '@type': 'Organization',

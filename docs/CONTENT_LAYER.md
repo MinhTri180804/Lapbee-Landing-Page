@@ -1,18 +1,19 @@
 # Content layer
 
-Nội dung các trang landing (Trang chủ, Đội ngũ, Hành trình, Bài đăng — phần tĩnh, Đặt lịch) và thông tin chung của site đi qua một lớp duy nhất. Hôm nay mọi thứ là **tĩnh** (nằm trong repo). Muốn chuyển một section sang lấy từ backend: **sửa một dòng cấu hình** (và backend trả đúng dữ liệu) — không phải sửa trang hay component.
+Nội dung các trang landing (Trang chủ, Đội ngũ, Hành trình, Bài đăng — phần tĩnh, Đặt lịch) và thông tin chung của site đi qua một lớp duy nhất. Từ GĐ8, một phần nội dung lấy từ backend **`GET /public/v1/site`** (bản admin đã xuất bản); phần còn lại vẫn **tĩnh** trong repo. Chọn nguồn bằng **một file cấu hình** — không phải sửa trang hay component.
 
-> Blog (danh sách, chi tiết bài) **không** đi qua content layer: luôn lấy từ backend qua `lib/api/posts.ts` (GĐ6).
+> Blog (danh sách, chi tiết bài) **không** đi qua content layer: luôn lấy từ backend qua `lib/api/posts.ts`.
 
 ## 1. Sơ đồ
 
 ```
-content/pages/<slug>.ts ─┐                         ┌─ 'static' → dùng nội dung tĩnh (không gọi mạng)
+content/pages/<slug>.ts ─┐                         ┌─ 'static' → nội dung tĩnh (không gọi mạng)
 content/site.ts ─────────┤                         │
                          ├─► resolvePageContent ───┤
-content/sources.config.ts┘    (content/resolve.ts) └─ 'api'    → GET /pages/:slug qua lib/api
-                                     │                            (force-cache, tag page:<slug>, 3600s)
-                                     ▼
+content/sources.config.ts┘    (content/resolve.ts) └─ 'api'    → GET /site qua lib/api/site.ts
+                                     │                            (force-cache, tag site, 3600s)
+                                     │                            → ghi đè FIELD backend có lên section tĩnh
+                                     ▼                              (content/adapters/site-overrides.ts)
                      zod validate (schema đầy đủ) ──► getPageContent(slug)  ◄── app/<route>/page.tsx
                                                                                  generateMetadata
 ```
@@ -27,23 +28,25 @@ content/sources.config.ts┘    (content/resolve.ts) └─ 'api'    → GET /pa
 
 ## 3. Bản đồ file
 
-| File                                    | Vai trò                                                                                 |
-| --------------------------------------- | --------------------------------------------------------------------------------------- |
-| `content/schemas/common.ts`             | Kiểu dùng chung: `Text`, `Href`, `Image`, `Photo`, `Cta`, `IconName`                    |
-| `content/schemas/seo.ts`                | `Seo` — dùng chung cho trang landing và bài viết                                        |
-| `content/schemas/site.ts`               | `SiteSettings` — header, footer, menu, liên hệ, giờ mở cửa                              |
-| `content/schemas/sections/*.ts`         | Một schema mỗi section                                                                  |
-| `content/schemas/pages.ts`              | Ghép section thành schema trang (`full` cho nội dung đầy đủ, `remote` cho response API) |
-| `content/pages/<slug>.ts`               | Nội dung tĩnh (`satisfies PageInput<'<slug>'>`)                                         |
-| `content/site.ts`                       | Thông tin chung tĩnh                                                                    |
-| `content/sources.config.ts`             | **Nơi duy nhất chọn nguồn** static/api                                                  |
-| `content/adapters/static.ts` · `api.ts` | Adapter `PageSource` / `SiteSource`                                                     |
-| `content/resolve.ts`                    | Lõi: đọc nguồn, validate, ghép theo section                                             |
-| `content/index.ts`                      | API công khai: `getPageContent`, `getSiteSettings`, kiểu dữ liệu                        |
-| `lib/api/client.ts`                     | `apiGet()` — base URL, token, timeout 8s, cache, tags, lỗi, zod                         |
-| `lib/api/pages.ts`                      | `GET /pages/:slug`, `GET /site`                                                         |
-| `lib/api/tags.ts`                       | Tên tag revalidate (nguồn duy nhất)                                                     |
-| `mocks/server.mjs` · `mocks/data/`      | Mock backend để dev/test                                                                |
+| File                                 | Vai trò                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| `content/schemas/common.ts`          | Kiểu dùng chung: `Text`, `Href`, `Image`, `Photo`, `Cta`, `IconName`        |
+| `content/schemas/seo.ts`             | `Seo` — dùng chung cho trang landing và bài viết                            |
+| `content/schemas/site.ts`            | `SiteSettings` — header, footer, menu, liên hệ, giờ mở cửa                  |
+| `content/schemas/sections/*.ts`      | Một schema mỗi section                                                      |
+| `content/schemas/pages.ts`           | Ghép section thành schema trang                                             |
+| `content/pages/<slug>.ts`            | Nội dung tĩnh (`satisfies PageInput<'<slug>'>`)                             |
+| `content/site.ts`                    | Thông tin chung tĩnh                                                        |
+| `content/sources.config.ts`          | **Nơi duy nhất chọn nguồn** static/api                                      |
+| `content/adapters/static.ts`         | Nguồn tĩnh (`StaticSource`)                                                 |
+| `content/adapters/api.ts`            | Nguồn backend (`ApiSource`): `GET /site`; 404 → `null` (dùng nội dung tĩnh) |
+| `content/adapters/site-overrides.ts` | Hàm thuần: `/site` → phần ghi đè từng section và thông tin site             |
+| `content/resolve.ts`                 | Lõi: đọc nguồn, áp phần ghi đè, validate                                    |
+| `content/index.ts`                   | API công khai: `getPageContent`, `getSiteSettings`, kiểu dữ liệu            |
+| `lib/api/client.ts`                  | `apiGet()` — base URL, token, timeout 8s, cache, tags, lỗi, zod             |
+| `lib/api/site.ts` · `schemas.ts`     | `GET /site` và schema zod theo OpenAPI 1.8.0 của backend                    |
+| `lib/api/tags.ts`                    | Tên tag revalidate (nguồn duy nhất)                                         |
+| `mocks/server.mjs` · `handler.mjs`   | Mock backend `/public/v1` (dữ liệu `mocks/data/site.json`, `posts.json`)    |
 
 ## 4. Trang và section
 
@@ -64,123 +67,75 @@ Quy ước dữ liệu: tiêu đề xuống dòng bằng `\n`; ảnh chưa có �
 ## 5. Cấu hình nguồn
 
 ```ts
-// content/sources.config.ts
+// content/sources.config.ts (hiện tại)
 export const sources: SourcesConfig = {
-  site: 'static',
+  site: 'api',
   pages: {
-    home: { default: 'static' },
-    // ví dụ: home: { default: 'static', sections: { hero: 'api' }, seo: 'api' },
-    team: { default: 'static' },
-    journey: { default: 'static' },
+    home: {
+      default: 'static',
+      seo: 'api',
+      sections: { hero: 'api', stats: 'api', services: 'api' },
+    },
+    team: { default: 'static', sections: { members: 'api' } },
+    journey: { default: 'static', sections: { timeline: 'api' } },
     posts: { default: 'static' },
     booking: { default: 'static' },
   },
 };
 ```
 
-- `default`: nguồn cho `seo` và mọi section không khai báo riêng.
-- `seo`: nguồn riêng cho metadata.
-- `sections`: nguồn theo section; key sai → lỗi typecheck.
-- Toàn `static` → content layer **không gọi `fetch`** → trang là **SSG thuần**.
-- Có ít nhất một phần `api` → một request `GET /pages/:slug` (cache tag `pages`, `page:<slug>`, revalidate 3600s) → trang tự thành **ISR**, không sửa trang.
+- `default`: nguồn cho `seo` và mọi section không khai báo riêng. `seo`, `sections`: nguồn riêng; key sai → lỗi typecheck.
+- Toàn `static` → content layer **không gọi `fetch`** → trang là SSG thuần. Có phần `api` → một request `GET /site` (tag `site`, revalidate 3600s) → trang tự thành ISR.
+- Layout (header, footer) dùng `getSiteSettings()`; `site: 'api'` nên **mọi trang** gắn tag `site` — webhook `site` làm mới cả site.
+
+### Backend sở hữu field nào (ghi đè lên nội dung tĩnh)
+
+| Nội dung           | Field từ `GET /site`                                                                                                  | Giữ từ nội dung tĩnh                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `home.hero`        | `h1a`, `h1b`, `h1hl` → `title = "h1a\nh1b h1hl."`, `highlight`; `lead`; nhãn `cta1`/`cta2`; `showEyebrow` + `eyebrow` | ảnh, chip "14+", link và icon của nút CTA                        |
+| `home.stats`       | `stats` (`v`, `l`)                                                                                                    | tiêu đề ẩn                                                       |
+| `home.services`    | `services` (icon, title, desc, time) — chỉ mục đang hiện                                                              | tiêu đề, đoạn dẫn, CTA "Nhận báo giá", neo `#dich-vu`            |
+| `home.seo`         | `seoTitle`, `seoDesc` (trống → bản tĩnh)                                                                              | —                                                                |
+| `team.members`     | `team` (name, role, since, bio, photo)                                                                                | tiêu đề ẩn                                                       |
+| `journey.timeline` | `timeline` (media `photos` / `quote` / `none`)                                                                        | tiêu đề ẩn                                                       |
+| `SiteSettings`     | `name`, `phone`, `email`, `hours`, `address` (trống → bản tĩnh)                                                       | menu, CTA header, footer, `openingHours` dạng cấu trúc, `mapUrl` |
+
+Section backend không có (`process`, `business`, `principles`, form đặt lịch, hero trang con, CTA cuối Hành trình…) chỉ có nguồn `static`; đặt `'api'` cho chúng → `ContentSourceError`.
+
+Eyebrow hero: nội dung tĩnh không khai báo → trạng thái mở cửa tự động (`OpenStatus`); từ backend: `showEyebrow=false` → ẩn, ngược lại hiện đúng chữ admin nhập. Icon dịch vụ không có trong registry → icon `wrench`. Danh sách rỗng (admin ẩn hết) → section không render.
 
 ## 6. Hành vi khi lỗi
 
-| Tình huống                                                         | Kết quả                                                                                   |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Backend trả status ≠ 2xx, timeout 8s, mất kết nối, không phải JSON | `throw` (`ApiHttpError`, `ApiTimeoutError`, `ApiNetworkError`, `ApiInvalidResponseError`) |
-| Response sai schema (section có mặt nhưng thiếu/sai field)         | `throw` kèm đường dẫn field — **không render nửa vời**                                    |
-| Section cấu hình `api` nhưng response không có section đó          | `throw ContentSourceError`                                                                |
-| `GET /pages/:slug` trả 404                                         | `throw` (với trang landing, 404 nghĩa là cấu hình sai, không phải "trang không tồn tại")  |
+| Tình huống                                                                | Kết quả                                                                                                               |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `GET /site` trả **404** (site chưa xuất bản lần nào)                      | Dùng **nội dung tĩnh**, log một dòng `[content] GET /site 404 …` — trang không vỡ                                     |
+| Status khác 2xx (401, 429, 5xx), timeout 8s, mất kết nối, không phải JSON | `throw` (`ApiHttpError` kèm `code` của problem+json, `ApiTimeoutError`, `ApiNetworkError`, `ApiInvalidResponseError`) |
+| Response sai schema, hoặc dữ liệu ghép vi phạm ràng buộc                  | `throw` kèm đường dẫn field — **không render nửa vời**                                                                |
+| Section cấu hình `api` nhưng backend không sở hữu section đó              | `throw ContentSourceError`                                                                                            |
 
 Vì lỗi được throw: lúc **build** → build dừng (không deploy bản rỗng); lúc **revalidate nền** → Next giữ bản cache tốt gần nhất. Log mỗi lỗi một dòng `[api] …`, không có token.
 
 Ghi chú kỹ thuật (Next 16, đã kiểm trong `node_modules/next`): cache `fetch` là opt-in nên client đặt `cache: 'force-cache'` + `next: { revalidate, tags }`; Next bỏ `signal` khi revalidate nền nên timeout có thêm bộ hẹn giờ riêng; truyền `signal` tắt memoization của fetch nên các hàm API bọc React `cache()`.
 
-## 7. Hợp đồng API cho trang (dự kiến — chưa gọi thật)
+## 7. Hợp đồng API
 
-### `GET /pages/:slug`
+Nguồn sự thật: `lapbee-backend/openapi.json` (1.8.0), phần `/public/v1`. Schema zod tương ứng: `lib/api/schemas.ts`.
 
-`slug` ∈ `home`, `team`, `journey`, `posts`, `booking`. Header `Authorization: Bearer <API_TOKEN>` nếu backend yêu cầu.
+- `API_BASE_URL` = `<origin backend>/public/v1`; header `Authorization: Bearer lbp_…` (`API_TOKEN`).
+- Route dùng: `GET /site`, `GET /categories`, `GET /posts?cat=&q=&page=&perPage=`, `GET /posts/:slug`, `GET /posts/slugs`.
+- Lỗi RFC 9457 (`application/problem+json`, field `code`). Giới hạn 600 request/phút cho mỗi token + IP.
+- Ảnh (`PublicImage`): Cloudinary (`res.cloudinary.com`, luôn được phép) hoặc `http://localhost:<port>/media-files/…` khi backend chạy local (host của `API_BASE_URL`).
 
-```jsonc
-// 200 OK — chỉ cần trả những section backend quản lý
-{
-  "slug": "home", // tuỳ chọn
-  "updatedAt": "2026-11-18T08:00:00.000Z", // tuỳ chọn
-  "seo": { "title": "…", "description": "…", "ogImage": "https://…", "noindex": false }, // tuỳ chọn
-  "sections": {
-    "hero": {
-      "title": "Máy hỏng,\nđã có LAPBEE.",
-      "highlight": "LAPBEE",
-      "lead": "…",
-      "ctas": [{ "label": "Đặt lịch sửa chữa", "href": "/dat-lich", "iconRight": "arrow-right" }],
-      "photo": {
-        "image": { "src": "https://cdn.…/hero.webp", "width": 1200, "height": 1500, "alt": "…" },
-        "label": "ẢNH XƯỞNG",
-      },
-      "chip": { "value": "14+", "text": "năm kinh nghiệm\ntừ LAPPY 2012" },
-    },
-  },
-}
-```
+## 8. Hướng dẫn: thêm một field/section lấy từ backend
 
-- Mỗi section trong `sections` phải **đầy đủ** theo schema tương ứng (`content/schemas/sections/*.ts`) — có thể bỏ hẳn section, không được trả một nửa.
-- Field thừa bị bỏ qua.
-- `404` nếu backend không quản lý trang này.
-- Icon: chỉ tên có trong `components/ui/icons.ts`. Link nội bộ: URL công khai (`/dat-lich`, `/bai-dang`…).
-- Ảnh từ backend: domain phải nằm trong `IMAGE_HOSTS` hoặc là host của `API_BASE_URL` (cấu hình lúc build).
+1. Backend thêm field vào `GET /site` (và OpenAPI).
+2. Cập nhật `SiteResponse` trong `lib/api/schemas.ts` + dữ liệu mock `mocks/data/site.json`.
+3. Viết phần ghi đè trong `content/adapters/site-overrides.ts` (hàm `override(sectionTĩnh) → section`) + test trong `tests/content/site-overrides.test.ts`.
+4. Đặt `'api'` cho section đó trong `content/sources.config.ts`.
+5. Kiểm tra: `npm test`; `npm run dev:mock` (mock cổng 4010, dev cổng 3001); sửa `mocks/data/site.json`, gửi webhook `site` (`docs/WEBHOOK.md`) → tải lại trang thấy nội dung mới (bản standalone: lần đầu còn bản cũ, lần sau là bản mới).
+6. Giả lập lỗi: `curl -X POST localhost:4010/__mock/fail -d '{"mode":"500"}'` (hoặc `timeout`, `bad-schema`, `down`) → trang **vẫn hiển thị bản cũ**; `-d '{"mode":null}'` để trả lại bình thường. Xoá tạm `mocks/data/site.json` → mock trả 404 → nội dung tĩnh.
 
-### `GET /site`
-
-Trả `SiteSettings` đầy đủ (xem `content/schemas/site.ts`). Dùng khi `sources.site = 'api'`. Tag `site`.
-
-## 8. Hướng dẫn: chuyển một section từ static sang API
-
-Ví dụ: **hero của trang chủ** (`home.hero`).
-
-**Bước 1 — Backend.** Thêm endpoint `GET /pages/home` trả `sections.hero` đúng `HeroSection` (ví dụ ở mục 7). Có thể sao chép giá trị hiện tại từ `content/pages/home.ts` làm dữ liệu khởi tạo.
-
-**Bước 2 — Thử với mock trước.** Dữ liệu mẫu đã có ở `mocks/data/pages/home.json`.
-
-```bash
-npm run mock                       # mock backend ở http://localhost:4010
-```
-
-```bash
-# .env.local
-SITE_URL=http://localhost:3000
-USE_MOCK_API=true                  # API_BASE_URL bỏ trống → http://localhost:4010
-```
-
-**Bước 3 — Sửa một dòng cấu hình** trong `content/sources.config.ts`:
-
-```diff
--    home: { default: 'static' },
-+    home: { default: 'static', sections: { hero: 'api' } },
-```
-
-**Bước 4 — Webhook.** Khi admin sửa hero, backend gọi:
-
-```bash
-curl -X POST https://<domain>/api/revalidate \
-  -H "x-revalidate-secret: $REVALIDATE_SECRET" -H "Content-Type: application/json" \
-  -d '{"tags":["page:home"]}'
-```
-
-(Endpoint làm ở GĐ8 — chi tiết trong `docs/WEBHOOK.md`.) Không có webhook thì nội dung vẫn tự làm mới sau tối đa 3600 giây.
-
-**Bước 5 — Kiểm tra.**
-
-1. `npm test` — test `tests/api/mock-server.test.ts` chạy đúng kịch bản này với mock thật.
-2. `npm run build` (mock đang chạy) → trong bảng route, `/` có cột revalidate `1h` thay vì chỉ `○ (Static)`; các trang khác vẫn tĩnh. _(Kiểm chứng được từ GĐ5, khi các trang đã dùng content layer; thử toàn bộ quy trình ở GĐ10.)_
-3. `npm run start` → mở `/`, hero hiển thị đoạn dẫn có chữ `[MOCK API]`.
-4. Sửa `lead` trong `mocks/data/pages/home.json`, gọi webhook ở bước 4 → tải lại trang thấy nội dung mới (không build lại).
-5. Giả lập backend lỗi: `curl -X POST localhost:4010/__mock/fail -d '{"mode":"500"}'` (hoặc `timeout`, `bad-schema`, `down`), gọi webhook, tải lại → trang **vẫn hiển thị bản cũ**. Trả lại bình thường: `-d '{"mode":null}'`.
-
-**Bước 6 — Production.** Đặt `API_BASE_URL` (và `API_TOKEN` nếu cần) trên hosting, build và deploy như thường. Lưu ý build sẽ gọi `GET /pages/home`; backend lỗi lúc build → build dừng (không deploy bản rỗng).
-
-**Quay lại static:** đổi lại dòng cấu hình. Nội dung tĩnh trong `content/pages/home.ts` luôn phải hợp lệ (được validate mỗi lần build), kể cả khi section đang lấy từ API.
+**Quay lại static:** đổi dòng cấu hình. Nội dung tĩnh luôn phải hợp lệ (validate mỗi lần build), kể cả khi section đang lấy từ API — nó là bản dự phòng khi site chưa xuất bản.
 
 ## 9. Thêm section hoặc trang mới
 
@@ -192,8 +147,8 @@ curl -X POST https://<domain>/api/revalidate \
 
 ## 10. Lệnh hữu ích
 
-| Lệnh                   | Việc                                                               |
-| ---------------------- | ------------------------------------------------------------------ |
-| `npm run test:content` | Validate nội dung tĩnh (chạy tự động trước build)                  |
-| `npm test`             | Toàn bộ test: content layer, lib/api, mock server                  |
-| `npm run mock`         | Mock backend cổng 4010 (`MOCK_PORT`, `MOCK_FAIL`, `MOCK_DELAY_MS`) |
+| Lệnh                   | Việc                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `npm run test:content` | Validate nội dung tĩnh (chạy tự động trước build)                               |
+| `npm test`             | Toàn bộ test: content layer, lib/api, mock server, webhook, khối bài            |
+| `npm run mock`         | Mock backend `/public/v1` cổng 4010 (`MOCK_PORT`, `MOCK_FAIL`, `MOCK_DELAY_MS`) |

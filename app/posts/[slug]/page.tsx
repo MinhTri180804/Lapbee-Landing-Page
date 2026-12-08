@@ -8,7 +8,6 @@ import { isApiNotFound } from '@/lib/api/errors';
 import { getPost, getPostSlugs } from '@/lib/api/posts';
 import { PostSlug, type TPost } from '@/lib/api/schemas';
 import { getServerEnv } from '@/lib/env';
-import { estimateReadingMinutes, renderPostContent } from '@/lib/html/content';
 import { routes } from '@/lib/routes';
 import { articleJsonLd, breadcrumbJsonLd, type Crumb } from '@/lib/seo/jsonld';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -16,7 +15,8 @@ import { buildMetadata } from '@/lib/seo/metadata';
 /*
  * /bai-dang/[slug] — ISR. Build prerender tối đa 50 bài mới nhất; bài khác render lần đầu theo yêu cầu
  * rồi cache (dynamicParams). Tags `posts`, `post:<slug>` (lib/api/posts). API lỗi → throw → Next giữ
- * bản cache cũ (hoặc trang lỗi nếu chưa có cache). Bài không tồn tại / chưa đăng → 404.
+ * bản cache cũ (hoặc trang lỗi nếu chưa có cache). Backend chỉ trả bài đã xuất bản: bài nháp, đã gỡ,
+ * slug cũ → 404.
  */
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -31,7 +31,7 @@ export async function generateStaticParams() {
     .map(({ slug }) => ({ slug }));
 }
 
-/** Bài đã đăng theo slug; slug sai định dạng, không có trên backend hoặc chưa `published` → 404. */
+/** Bài đã xuất bản theo slug; slug sai định dạng hoặc backend trả 404 → trang 404. */
 async function loadPost(slug: string): Promise<TPost> {
   if (!PostSlug.safeParse(slug).success) notFound();
   let post: TPost;
@@ -41,7 +41,6 @@ async function loadPost(slug: string): Promise<TPost> {
     if (isApiNotFound(error)) notFound();
     throw error;
   }
-  if (post.status !== 'published') notFound();
   return post;
 }
 
@@ -50,16 +49,23 @@ type Props = PageProps<'/posts/[slug]'>;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await loadPost((await params).slug);
   return buildMetadata({
-    seo: post.seo,
+    // SEO trống ở admin → dùng tiêu đề / tóm tắt của bài.
+    seo: {
+      title: post.seo.title || post.title,
+      description: post.seo.description || post.excerpt,
+      noindex: post.seo.noindex,
+    },
     path: routes.post(post.slug),
-    images: [
-      {
-        url: post.cover.url,
-        width: post.cover.width,
-        height: post.cover.height,
-        alt: post.cover.alt,
-      },
-    ],
+    images: post.cover
+      ? [
+          {
+            url: post.cover.url,
+            width: post.cover.width,
+            height: post.cover.height,
+            alt: post.cover.alt,
+          },
+        ]
+      : undefined,
     article: {
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
@@ -78,14 +84,9 @@ export default async function PostPage({ params }: Props) {
       path: routes.home(),
     },
     { name: sections.article.backLabel, path: routes.posts() },
-    ...(post.category
-      ? [{ name: post.category.name, path: routes.category(post.category.slug) }]
-      : []),
+    { name: post.category.name, path: routes.category(post.category.slug) },
     { name: post.title, path: routes.post(post.slug) },
   ];
-
-  const html = renderPostContent(post.content, post.contentFormat, { siteOrigin: siteUrl });
-  const readingMinutes = post.readingMinutes ?? estimateReadingMinutes(html);
 
   return (
     <>
@@ -97,8 +98,7 @@ export default async function PostPage({ params }: Props) {
       />
       <PostArticle
         post={post}
-        html={html}
-        readingMinutes={readingMinutes}
+        siteOrigin={siteUrl}
         labels={sections.article}
         readingTimeSuffix={sections.listing.readingTimeSuffix}
         shareUrl={new URL(routes.post(post.slug), siteUrl).toString()}

@@ -57,14 +57,16 @@ export function PhotoFrame({
         <div
           className={styles.empty}
           role="img"
-          aria-label={`Ảnh minh hoạ: ${label.toLowerCase()}`}
+          aria-label={label ? `Ảnh minh hoạ: ${label.toLowerCase()}` : 'Ảnh minh hoạ'}
         >
-          <span className="lb-label" aria-hidden="true">
-            {label}
-          </span>
+          {label && (
+            <span className="lb-label" aria-hidden="true">
+              {label}
+            </span>
+          )}
         </div>
       )}
-      {image && caption && <figcaption className={styles.caption}>{label}</figcaption>}
+      {image && caption && label && <figcaption className={styles.caption}>{label}</figcaption>}
     </figure>
   );
 }

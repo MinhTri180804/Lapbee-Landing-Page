@@ -5,7 +5,7 @@ import { getServerEnv } from '@/lib/env';
 import { routes } from '@/lib/routes';
 
 /**
- * /sitemap.xml — trang landing, danh mục và toàn bộ bài viết (từ `GET /posts/slugs`, `lastModified`
+ * /sitemap.xml — trang landing, danh mục và bài viết (từ `GET /posts/slugs`, bỏ bài `noindex`; `lastModified`
  * = `updatedAt`). URL công khai tiếng Việt từ `lib/routes.ts`.
  *
  * Fetch gắn tag `posts` (và `categories`) → webhook revalidate `posts` làm mới sitemap; dự phòng 3600s.
@@ -17,7 +17,8 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { siteUrl } = getServerEnv();
   const abs = (path: string) => new URL(path, siteUrl).toString();
-  const [slugs, categories] = await Promise.all([getPostSlugs(), getCategories()]);
+  const [allSlugs, categories] = await Promise.all([getPostSlugs(), getCategories()]);
+  const slugs = allSlugs.filter((s) => !s.noindex);
 
   const latestPost = slugs.reduce<string | undefined>(
     (max, s) => (!max || s.updatedAt > max ? s.updatedAt : max),
@@ -35,11 +36,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.8,
     },
-    ...categories.map((c) => ({
-      url: abs(routes.category(c.slug)),
-      changeFrequency: 'weekly' as const,
-      priority: 0.5,
-    })),
+    // Chuyên mục chưa có bài (count 0) là trang mỏng → không đưa vào sitemap.
+    ...categories
+      .filter((c) => c.count > 0)
+      .map((c) => ({
+        url: abs(routes.category(c.slug)),
+        changeFrequency: 'weekly' as const,
+        priority: 0.5,
+      })),
     ...slugs.map((s) => ({
       url: abs(routes.post(s.slug)),
       lastModified: s.updatedAt,

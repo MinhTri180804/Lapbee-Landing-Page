@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import type { SectionData } from '@/content';
@@ -8,15 +7,18 @@ import { routes } from '@/lib/routes';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { CtaButton } from '@/components/ui/CtaButton';
+import { PhotoFrame } from '@/components/ui/PhotoFrame';
+
+import { PostBlocks } from './blocks/PostBlocks';
+import { PostToc } from './blocks/PostToc';
 
 import { CopyLinkButton } from './CopyLinkButton';
 import styles from './PostArticle.module.css';
 
 type PostArticleProps = {
   post: TPost;
-  /** Nội dung đã sanitize ở server (lib/html) — component không tự làm sạch. */
-  html: string;
-  readingMinutes: number;
+  /** Origin của site (SITE_URL) — để làm sạch link trong nội dung (nội bộ / ngoài). */
+  siteOrigin: string;
   labels: SectionData<'posts', 'article'>;
   readingTimeSuffix: string;
   /** URL tuyệt đối của bài (nút sao chép liên kết). */
@@ -26,8 +28,7 @@ type PostArticleProps = {
 /** Trang chi tiết bài viết theo design: meta, h1, tóm tắt, byline, ảnh bìa, nội dung, CTA. */
 export function PostArticle({
   post,
-  html,
-  readingMinutes,
+  siteOrigin,
   labels,
   readingTimeSuffix,
   shareUrl,
@@ -47,8 +48,10 @@ export function PostArticle({
           </Link>
         )}
         <span className="lb-label">
-          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time> · {readingMinutes}{' '}
-          phút {readingTimeSuffix}
+          <time dateTime={post.date ?? post.publishedAt}>
+            {formatDate(post.date ?? post.publishedAt)}
+          </time>{' '}
+          · {post.readingMinutes} phút {readingTimeSuffix}
         </span>
       </div>
 
@@ -66,20 +69,36 @@ export function PostArticle({
         />
       </div>
 
-      <div className={styles.cover}>
-        <Image
-          src={post.cover.url}
-          alt={post.cover.alt}
-          width={post.cover.width}
-          height={post.cover.height}
-          sizes="(max-width: 820px) 100vw, 760px"
-          priority
-          className="lb-photo"
+      <PhotoFrame
+        className={styles.cover}
+        image={
+          post.cover && {
+            src: post.cover.url,
+            width: post.cover.width,
+            height: post.cover.height,
+            alt: post.cover.alt,
+          }
+        }
+        label={labels.coverPlaceholder}
+        ratio={post.cover ? `${post.cover.width}/${post.cover.height}` : '16/9'}
+        sizes="(max-width: 820px) 100vw, 760px"
+        priority
+      />
+
+      <PostToc blocks={post.content.blocks} label={labels.tocLabel} siteOrigin={siteOrigin} />
+
+      {/* Khối nội dung render trên server; field HTML được làm sạch lần hai (InlineHtml). */}
+      <div className={styles.prose}>
+        <PostBlocks
+          blocks={post.content.blocks}
+          siteOrigin={siteOrigin}
+          labels={{
+            doneLabel: labels.checklistDone,
+            todoLabel: labels.checklistTodo,
+            embedTitle: labels.embedTitle,
+          }}
         />
       </div>
-
-      {/* HTML đã qua sanitizePostHtml (whitelist thẻ/thuộc tính) ở server. */}
-      <div className={styles.prose} dangerouslySetInnerHTML={{ __html: html }} />
 
       <aside className={styles.cta} aria-label={labels.cta.title}>
         <div>

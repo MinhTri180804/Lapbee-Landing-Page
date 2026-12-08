@@ -11,7 +11,7 @@ import { z } from 'zod';
  * không đọc ở đây (xem `.env.example`).
  */
 
-const MOCK_API_BASE_URL = 'http://localhost:4010';
+const MOCK_API_BASE_URL = 'http://localhost:4010/public/v1';
 const DEFAULT_BACKEND_TIMEOUT_MS = 8000;
 
 const optional = <T extends z.ZodType>(schema: T) =>

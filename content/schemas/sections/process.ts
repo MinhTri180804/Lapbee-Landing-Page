@@ -13,11 +13,12 @@ export const ProcessSection = z.object({
       z.object({
         icon: IconName,
         title: Text,
-        body: Text,
-        /** Nhãn mono góc phải, vd. "0đ · miễn phí". */
-        meta: Text,
+        /** Admin có thể để trống → không render. */
+        body: Text.optional(),
+        /** Nhãn mono góc phải, vd. "0đ · miễn phí". Trống → không render. */
+        meta: Text.optional(),
       }),
     )
-    .min(2)
-    .max(6),
+    // Không giới hạn trên (backend không giới hạn); dưới 2 bước thì override giữ bản tĩnh.
+    .min(2),
 });

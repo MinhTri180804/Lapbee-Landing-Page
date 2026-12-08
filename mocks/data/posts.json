@@ -1,495 +1,1065 @@
 {
+  "_note": "Dữ liệu mẫu theo /public/v1 (OpenAPI 1.4.0). `status` chỉ dùng trong mock: bài khác `published` trả 404 như backend.",
+  "categories": [
+    {
+      "id": "c1a1f0d2-0000-4000-8000-000000000001",
+      "slug": "huong-dan",
+      "name": "Hướng dẫn",
+      "description": "Hướng dẫn tự kiểm tra và chăm sóc máy."
+    },
+    {
+      "id": "c1a1f0d2-0000-4000-8000-000000000002",
+      "slug": "meo-hay",
+      "name": "Mẹo hay",
+      "description": "Mẹo dùng máy bền và nhanh hơn."
+    },
+    {
+      "id": "c1a1f0d2-0000-4000-8000-000000000003",
+      "slug": "tin-tuc",
+      "name": "Tin tức",
+      "description": "Tin tức từ LAPBEE."
+    },
+    {
+      "id": "c1a1f0d2-0000-4000-8000-000000000004",
+      "slug": "khuyen-mai",
+      "name": "Khuyến mãi",
+      "description": "Chương trình ưu đãi."
+    }
+  ],
   "items": [
     {
       "slug": "5-dau-hieu-pin-laptop-can-duoc-thay",
       "title": "5 dấu hiệu pin laptop cần được thay",
       "excerpt": "Máy sập nguồn khi còn 20%, pin phồng hay sạc không vào — đây là lúc nên kiểm tra.",
+      "date": "2026-11-12",
+      "featured": true,
+      "kw": "5 dấu hiệu",
       "category": {
         "slug": "huong-dan",
         "name": "Hướng dẫn"
       },
-      "featured": true,
-      "readingMinutes": 4,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: 5 dấu hiệu pin laptop cần được thay"
       },
-      "contentFormat": "html",
-      "content": "<p>Máy sập nguồn khi còn 20%, pin phồng hay sạc không vào — đây là lúc nên kiểm tra.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "5 dấu hiệu pin laptop cần được thay",
-        "description": "Máy sập nguồn khi còn 20%, pin phồng hay sạc không vào — đây là lúc nên kiểm tra."
-      },
+      "readingMinutes": 4,
       "publishedAt": "2026-11-12T08:00:00.000+07:00",
       "updatedAt": "2026-11-12T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Máy sập nguồn khi còn 20%, pin phồng hay sạc không vào — đây là lúc nên kiểm tra."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "5 dấu hiệu pin laptop cần được thay",
+        "description": "Máy sập nguồn khi còn 20%, pin phồng hay sạc không vào — đây là lúc nên kiểm tra.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "ve-sinh-laptop-bao-lau-mot-lan-la-du",
       "title": "Vệ sinh laptop bao lâu một lần là đủ?",
       "excerpt": "Chu kỳ hợp lý tuỳ môi trường sử dụng. Kỹ thuật viên của chúng tôi gợi ý cách tính.",
+      "date": "2026-11-05",
+      "featured": false,
+      "kw": "vệ sinh laptop",
       "category": {
         "slug": "meo-hay",
         "name": "Mẹo hay"
       },
-      "featured": false,
-      "readingMinutes": 3,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Vệ sinh laptop bao lâu một lần là đủ?"
       },
-      "contentFormat": "html",
-      "content": "<p>Chu kỳ hợp lý tuỳ môi trường sử dụng. Kỹ thuật viên của chúng tôi gợi ý cách tính.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Vệ sinh laptop bao lâu một lần là đủ?",
-        "description": "Chu kỳ hợp lý tuỳ môi trường sử dụng. Kỹ thuật viên của chúng tôi gợi ý cách tính."
-      },
+      "readingMinutes": 3,
       "publishedAt": "2026-11-05T08:00:00.000+07:00",
       "updatedAt": "2026-11-05T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Chu kỳ hợp lý tuỳ môi trường sử dụng. Kỹ thuật viên của chúng tôi gợi ý cách tính."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Vệ sinh laptop bao lâu một lần là đủ?",
+        "description": "Chu kỳ hợp lý tuỳ môi trường sử dụng. Kỹ thuật viên của chúng tôi gợi ý cách tính.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "lapbee-mo-them-khung-gio-nhan-may-buoi-toi",
       "title": "LAPBEE mở thêm khung giờ nhận máy buổi tối",
       "excerpt": "Từ tháng 11, trung tâm nhận máy đến 20:00 tất cả các ngày trong tuần.",
+      "date": "2026-11-01",
+      "featured": false,
+      "kw": "lapbee mở thêm",
       "category": {
         "slug": "tin-tuc",
         "name": "Tin tức"
       },
-      "featured": false,
-      "readingMinutes": 2,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: LAPBEE mở thêm khung giờ nhận máy buổi tối"
       },
-      "contentFormat": "html",
-      "content": "<p>Từ tháng 11, trung tâm nhận máy đến 20:00 tất cả các ngày trong tuần.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "LAPBEE mở thêm khung giờ nhận máy buổi tối",
-        "description": "Từ tháng 11, trung tâm nhận máy đến 20:00 tất cả các ngày trong tuần."
-      },
+      "readingMinutes": 2,
       "publishedAt": "2026-11-01T08:00:00.000+07:00",
       "updatedAt": "2026-11-01T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Từ tháng 11, trung tâm nhận máy đến 20:00 tất cả các ngày trong tuần."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "LAPBEE mở thêm khung giờ nhận máy buổi tối",
+        "description": "Từ tháng 11, trung tâm nhận máy đến 20:00 tất cả các ngày trong tuần.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "sao-luu-du-lieu-truoc-khi-mang-may-di-sua",
       "title": "Sao lưu dữ liệu trước khi mang máy đi sửa",
       "excerpt": "Ba cách sao lưu đơn giản để bạn yên tâm trong lúc chờ sửa chữa.",
+      "date": "2026-10-24",
+      "featured": false,
+      "kw": "sao lưu dữ",
       "category": {
         "slug": "huong-dan",
         "name": "Hướng dẫn"
       },
-      "featured": false,
-      "readingMinutes": 5,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Sao lưu dữ liệu trước khi mang máy đi sửa"
       },
-      "contentFormat": "html",
-      "content": "<p>Ba cách sao lưu đơn giản để bạn yên tâm trong lúc chờ sửa chữa.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Sao lưu dữ liệu trước khi mang máy đi sửa",
-        "description": "Ba cách sao lưu đơn giản để bạn yên tâm trong lúc chờ sửa chữa."
-      },
+      "readingMinutes": 5,
       "publishedAt": "2026-10-24T08:00:00.000+07:00",
       "updatedAt": "2026-10-24T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Ba cách sao lưu đơn giản để bạn yên tâm trong lúc chờ sửa chữa."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Sao lưu dữ liệu trước khi mang máy đi sửa",
+        "description": "Ba cách sao lưu đơn giản để bạn yên tâm trong lúc chờ sửa chữa.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "kiem-tra-suc-khoe-may-mien-phi-cho-doanh-nghiep",
       "title": "Kiểm tra sức khoẻ máy miễn phí cho doanh nghiệp",
       "excerpt": "Áp dụng cho văn phòng từ 10 máy trở lên trong tháng này.",
+      "date": "2026-10-18",
+      "featured": false,
+      "kw": "kiểm tra sức",
       "category": {
         "slug": "khuyen-mai",
         "name": "Khuyến mãi"
       },
-      "featured": false,
-      "readingMinutes": 2,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Kiểm tra sức khoẻ máy miễn phí cho doanh nghiệp"
       },
-      "contentFormat": "html",
-      "content": "<p>Áp dụng cho văn phòng từ 10 máy trở lên trong tháng này.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Kiểm tra sức khoẻ máy miễn phí cho doanh nghiệp",
-        "description": "Áp dụng cho văn phòng từ 10 máy trở lên trong tháng này."
-      },
+      "readingMinutes": 2,
       "publishedAt": "2026-10-18T08:00:00.000+07:00",
       "updatedAt": "2026-10-18T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Áp dụng cho văn phòng từ 10 máy trở lên trong tháng này."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Kiểm tra sức khoẻ máy miễn phí cho doanh nghiệp",
+        "description": "Áp dụng cho văn phòng từ 10 máy trở lên trong tháng này.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "ssd-hay-hdd-nang-cap-nao-dang-tien-nhat",
       "title": "SSD hay HDD: nâng cấp nào đáng tiền nhất?",
       "excerpt": "So sánh tốc độ, độ bền và chi phí cho máy dùng văn phòng và đồ hoạ.",
+      "date": "2026-10-10",
+      "featured": false,
+      "kw": "ssd hay hdd:",
       "category": {
         "slug": "meo-hay",
         "name": "Mẹo hay"
       },
-      "featured": false,
-      "readingMinutes": 6,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: SSD hay HDD: nâng cấp nào đáng tiền nhất?"
       },
-      "contentFormat": "html",
-      "content": "<p>So sánh tốc độ, độ bền và chi phí cho máy dùng văn phòng và đồ hoạ.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "SSD hay HDD: nâng cấp nào đáng tiền nhất?",
-        "description": "So sánh tốc độ, độ bền và chi phí cho máy dùng văn phòng và đồ hoạ."
-      },
+      "readingMinutes": 6,
       "publishedAt": "2026-10-10T08:00:00.000+07:00",
       "updatedAt": "2026-10-10T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "So sánh tốc độ, độ bền và chi phí cho máy dùng văn phòng và đồ hoạ."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "SSD hay HDD: nâng cấp nào đáng tiền nhất?",
+        "description": "So sánh tốc độ, độ bền và chi phí cho máy dùng văn phòng và đồ hoạ.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "cach-keo-dai-tuoi-tho-ban-phim-laptop",
       "title": "Cách kéo dài tuổi thọ bàn phím laptop",
       "excerpt": "Thói quen nhỏ giúp phím không bị liệt hay kẹt sau vài năm.",
+      "date": "2026-10-02",
+      "featured": false,
+      "kw": "cách kéo dài",
       "category": {
         "slug": "meo-hay",
         "name": "Mẹo hay"
       },
-      "featured": false,
+      "cover": null,
       "readingMinutes": 3,
-      "cover": {
-        "url": "/images/cover-placeholder.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Ảnh minh hoạ: Cách kéo dài tuổi thọ bàn phím laptop"
-      },
-      "contentFormat": "html",
-      "content": "<p>Thói quen nhỏ giúp phím không bị liệt hay kẹt sau vài năm.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Cách kéo dài tuổi thọ bàn phím laptop",
-        "description": "Thói quen nhỏ giúp phím không bị liệt hay kẹt sau vài năm."
-      },
       "publishedAt": "2026-10-02T08:00:00.000+07:00",
       "updatedAt": "2026-10-02T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Thói quen nhỏ giúp phím không bị liệt hay kẹt sau vài năm."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Cách kéo dài tuổi thọ bàn phím laptop",
+        "description": "Thói quen nhỏ giúp phím không bị liệt hay kẹt sau vài năm.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "nhan-biet-man-hinh-bi-diem-chet",
       "title": "Nhận biết màn hình bị điểm chết",
       "excerpt": "Kiểm tra nhanh trong 2 phút trước khi mua hoặc nhận máy.",
+      "date": "2026-09-26",
+      "featured": false,
+      "kw": "nhận biết màn",
       "category": {
         "slug": "huong-dan",
         "name": "Hướng dẫn"
       },
-      "featured": false,
-      "readingMinutes": 4,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Nhận biết màn hình bị điểm chết"
       },
-      "contentFormat": "html",
-      "content": "<p>Kiểm tra nhanh trong 2 phút trước khi mua hoặc nhận máy.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Nhận biết màn hình bị điểm chết",
-        "description": "Kiểm tra nhanh trong 2 phút trước khi mua hoặc nhận máy."
-      },
+      "readingMinutes": 4,
       "publishedAt": "2026-09-26T08:00:00.000+07:00",
       "updatedAt": "2026-09-26T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Kiểm tra nhanh trong 2 phút trước khi mua hoặc nhận máy."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Nhận biết màn hình bị điểm chết",
+        "description": "Kiểm tra nhanh trong 2 phút trước khi mua hoặc nhận máy.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "lapbee-ra-mat-tra-cuu-tien-do-bang-ma-phieu",
       "title": "LAPBEE ra mắt tra cứu tiến độ bằng mã phiếu",
       "excerpt": "Theo dõi tình trạng sửa chữa trực tuyến mọi lúc.",
+      "date": "2026-09-18",
+      "featured": false,
+      "kw": "lapbee ra mắt",
       "category": {
         "slug": "tin-tuc",
         "name": "Tin tức"
       },
-      "featured": false,
-      "readingMinutes": 2,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: LAPBEE ra mắt tra cứu tiến độ bằng mã phiếu"
       },
-      "contentFormat": "html",
-      "content": "<p>Theo dõi tình trạng sửa chữa trực tuyến mọi lúc.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "LAPBEE ra mắt tra cứu tiến độ bằng mã phiếu",
-        "description": "Theo dõi tình trạng sửa chữa trực tuyến mọi lúc."
-      },
+      "readingMinutes": 2,
       "publishedAt": "2026-09-18T08:00:00.000+07:00",
       "updatedAt": "2026-09-18T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Theo dõi tình trạng sửa chữa trực tuyến mọi lúc."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "LAPBEE ra mắt tra cứu tiến độ bằng mã phiếu",
+        "description": "Theo dõi tình trạng sửa chữa trực tuyến mọi lúc.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "khi-nao-nen-thay-keo-tan-nhiet-cpu",
       "title": "Khi nào nên thay keo tản nhiệt CPU?",
       "excerpt": "Dấu hiệu máy nóng bất thường và chu kỳ bảo dưỡng hợp lý.",
+      "date": "2026-09-09",
+      "featured": false,
+      "kw": "khi nào nên",
       "category": {
         "slug": "huong-dan",
         "name": "Hướng dẫn"
       },
-      "featured": false,
-      "readingMinutes": 5,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Khi nào nên thay keo tản nhiệt CPU?"
       },
-      "contentFormat": "html",
-      "content": "<p>Dấu hiệu máy nóng bất thường và chu kỳ bảo dưỡng hợp lý.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Khi nào nên thay keo tản nhiệt CPU?",
-        "description": "Dấu hiệu máy nóng bất thường và chu kỳ bảo dưỡng hợp lý."
-      },
+      "readingMinutes": 5,
       "publishedAt": "2026-09-09T08:00:00.000+07:00",
       "updatedAt": "2026-09-09T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Dấu hiệu máy nóng bất thường và chu kỳ bảo dưỡng hợp lý."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Khi nào nên thay keo tản nhiệt CPU?",
+        "description": "Dấu hiệu máy nóng bất thường và chu kỳ bảo dưỡng hợp lý.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "sac-laptop-qua-dem-co-hai-pin-khong",
       "title": "Sạc laptop qua đêm có hại pin không?",
       "excerpt": "Giải thích đơn giản về chu kỳ sạc và chế độ bảo vệ pin.",
+      "date": "2026-08-30",
+      "featured": false,
+      "kw": "sạc laptop qua",
       "category": {
         "slug": "meo-hay",
         "name": "Mẹo hay"
       },
-      "featured": false,
-      "readingMinutes": 4,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Sạc laptop qua đêm có hại pin không?"
       },
-      "contentFormat": "html",
-      "content": "<p>Giải thích đơn giản về chu kỳ sạc và chế độ bảo vệ pin.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Sạc laptop qua đêm có hại pin không?",
-        "description": "Giải thích đơn giản về chu kỳ sạc và chế độ bảo vệ pin."
-      },
+      "readingMinutes": 4,
       "publishedAt": "2026-08-30T08:00:00.000+07:00",
       "updatedAt": "2026-08-30T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Giải thích đơn giản về chu kỳ sạc và chế độ bảo vệ pin."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Sạc laptop qua đêm có hại pin không?",
+        "description": "Giải thích đơn giản về chu kỳ sạc và chế độ bảo vệ pin.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "giam-20-ve-sinh-may-cho-sinh-vien",
       "title": "Giảm 20% vệ sinh máy cho sinh viên",
       "excerpt": "Áp dụng khi xuất trình thẻ sinh viên đến hết tháng.",
+      "date": "2026-08-22",
+      "featured": false,
+      "kw": "giảm 20% vệ",
       "category": {
         "slug": "khuyen-mai",
         "name": "Khuyến mãi"
       },
-      "featured": false,
+      "cover": null,
       "readingMinutes": 1,
-      "cover": {
-        "url": "/images/cover-placeholder.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Ảnh minh hoạ: Giảm 20% vệ sinh máy cho sinh viên"
-      },
-      "contentFormat": "html",
-      "content": "<p>Áp dụng khi xuất trình thẻ sinh viên đến hết tháng.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Giảm 20% vệ sinh máy cho sinh viên",
-        "description": "Áp dụng khi xuất trình thẻ sinh viên đến hết tháng."
-      },
       "publishedAt": "2026-08-22T08:00:00.000+07:00",
       "updatedAt": "2026-08-22T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Áp dụng khi xuất trình thẻ sinh viên đến hết tháng."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Giảm 20% vệ sinh máy cho sinh viên",
+        "description": "Áp dụng khi xuất trình thẻ sinh viên đến hết tháng.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "mo-rong-xuong-mainboard-tang-2",
       "title": "Mở rộng xưởng mainboard tầng 2",
       "excerpt": "Thêm 4 bàn kỹ thuật và thiết bị hàn mới.",
+      "date": "2026-08-12",
+      "featured": false,
+      "kw": "mở rộng xưởng",
       "category": {
         "slug": "tin-tuc",
         "name": "Tin tức"
       },
-      "featured": false,
-      "readingMinutes": 3,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Mở rộng xưởng mainboard tầng 2"
       },
-      "contentFormat": "html",
-      "content": "<p>Thêm 4 bàn kỹ thuật và thiết bị hàn mới.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Mở rộng xưởng mainboard tầng 2",
-        "description": "Thêm 4 bàn kỹ thuật và thiết bị hàn mới."
-      },
+      "readingMinutes": 3,
       "publishedAt": "2026-08-12T08:00:00.000+07:00",
       "updatedAt": "2026-08-12T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Thêm 4 bàn kỹ thuật và thiết bị hàn mới."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Mở rộng xưởng mainboard tầng 2",
+        "description": "Thêm 4 bàn kỹ thuật và thiết bị hàn mới.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "laptop-vao-nuoc-5-viec-can-lam-ngay",
       "title": "Laptop vào nước: 5 việc cần làm ngay",
       "excerpt": "Những thao tác đúng giúp tăng khả năng cứu máy.",
+      "date": "2026-08-01",
+      "featured": false,
+      "kw": "laptop vào nước:",
       "category": {
         "slug": "huong-dan",
         "name": "Hướng dẫn"
       },
-      "featured": false,
-      "readingMinutes": 5,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Laptop vào nước: 5 việc cần làm ngay"
       },
-      "contentFormat": "html",
-      "content": "<p>Những thao tác đúng giúp tăng khả năng cứu máy.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Laptop vào nước: 5 việc cần làm ngay",
-        "description": "Những thao tác đúng giúp tăng khả năng cứu máy."
-      },
+      "readingMinutes": 5,
       "publishedAt": "2026-08-01T08:00:00.000+07:00",
       "updatedAt": "2026-08-01T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Những thao tác đúng giúp tăng khả năng cứu máy."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Laptop vào nước: 5 việc cần làm ngay",
+        "description": "Những thao tác đúng giúp tăng khả năng cứu máy.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "chon-ram-nang-cap-dung-chuan-cho-may",
       "title": "Chọn RAM nâng cấp đúng chuẩn cho máy",
       "excerpt": "Bus, dung lượng và khe cắm: những điều cần kiểm tra.",
+      "date": "2026-07-20",
+      "featured": false,
+      "kw": "chọn ram nâng",
       "category": {
         "slug": "meo-hay",
         "name": "Mẹo hay"
       },
-      "featured": false,
-      "readingMinutes": 6,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Chọn RAM nâng cấp đúng chuẩn cho máy"
       },
-      "contentFormat": "html",
-      "content": "<p>Bus, dung lượng và khe cắm: những điều cần kiểm tra.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Chọn RAM nâng cấp đúng chuẩn cho máy",
-        "description": "Bus, dung lượng và khe cắm: những điều cần kiểm tra."
-      },
+      "readingMinutes": 6,
       "publishedAt": "2026-07-20T08:00:00.000+07:00",
       "updatedAt": "2026-07-20T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Bus, dung lượng và khe cắm: những điều cần kiểm tra."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Chọn RAM nâng cấp đúng chuẩn cho máy",
+        "description": "Bus, dung lượng và khe cắm: những điều cần kiểm tra.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "hop-tac-bao-tri-cho-12-truong-hoc",
       "title": "Hợp tác bảo trì cho 12 trường học",
       "excerpt": "Chương trình kiểm tra định kỳ phòng máy học sinh.",
+      "date": "2026-07-08",
+      "featured": false,
+      "kw": "hợp tác bảo",
       "category": {
         "slug": "tin-tuc",
         "name": "Tin tức"
       },
-      "featured": false,
-      "readingMinutes": 3,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
         "alt": "Ảnh minh hoạ: Hợp tác bảo trì cho 12 trường học"
       },
-      "contentFormat": "html",
-      "content": "<p>Chương trình kiểm tra định kỳ phòng máy học sinh.</p><h2>Tiêu đề phụ trong bài</h2><p>Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan.</p>",
-      "seo": {
-        "title": "Hợp tác bảo trì cho 12 trường học",
-        "description": "Chương trình kiểm tra định kỳ phòng máy học sinh."
-      },
+      "readingMinutes": 3,
       "publishedAt": "2026-07-08T08:00:00.000+07:00",
       "updatedAt": "2026-07-08T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Chương trình kiểm tra định kỳ phòng máy học sinh."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Tiêu đề phụ trong bài",
+            "anchor": "tieu-de-phu-trong-bai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Nội dung bài viết mẫu từ mock server. Mỗi bài viết nên kết thúc bằng một lời mời hành động rõ ràng: đặt lịch kiểm tra, gọi hotline hoặc đọc bài liên quan."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Hợp tác bảo trì cho 12 trường học",
+        "description": "Chương trình kiểm tra định kỳ phòng máy học sinh.",
+        "noindex": false
+      },
       "status": "published"
     },
     {
       "slug": "chuan-bi-gi-truoc-khi-mang-may-di-sua",
       "title": "Chuẩn bị gì trước khi mang máy đi sửa?",
       "excerpt": "Ba bước sao lưu, ghi mật khẩu và tháo phụ kiện giúp quá trình sửa nhanh và an toàn hơn.",
+      "date": "2025-07-01",
+      "featured": false,
+      "kw": "chuẩn bị sửa máy",
       "category": {
         "slug": "huong-dan",
         "name": "Hướng dẫn"
       },
-      "featured": false,
       "cover": {
         "url": "/images/cover-placeholder.webp",
         "width": 1200,
         "height": 800,
-        "alt": "Ảnh minh hoạ: Chuẩn bị gì trước khi mang máy đi sửa?"
+        "alt": "Ảnh minh hoạ: chuẩn bị trước khi sửa máy"
       },
-      "contentFormat": "markdown",
-      "content": "Bài mẫu viết bằng **markdown** (`contentFormat: \"markdown\"`) để kiểm tra đường chuyển markdown → HTML → sanitize.\n\n## Chuẩn bị trước khi đem máy đi sửa\n\n1. Sao lưu dữ liệu quan trọng ra ổ ngoài hoặc đám mây.\n2. Ghi lại mật khẩu đăng nhập hoặc tạo tài khoản tạm cho kỹ thuật viên.\n3. Tháo USB, thẻ nhớ và các phụ kiện không cần thiết.\n\n> Mẹo: chụp ảnh tình trạng máy (vết xước, màn hình) trước khi giao.\n\n## Kiểm tra nhanh tại nhà\n\n| Triệu chứng | Nên làm |\n| --- | --- |\n| Máy nóng, quạt kêu to | Vệ sinh, thay keo tản nhiệt |\n| Pin tụt nhanh | Kiểm tra độ chai pin |\n\nĐọc thêm [hướng dẫn đặt lịch](/dat-lich) hoặc gọi hotline. Tham khảo thêm tại [trang của hãng](https://support.example.com).\n\n```bash\npowercfg /batteryreport\n```\n\n<script>alert(\"markdown xss\")</script>",
+      "readingMinutes": 3,
+      "publishedAt": "2025-07-01T08:00:00.000+07:00",
+      "updatedAt": "2025-07-02T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Bài mẫu có đủ <strong>10 loại khối</strong> nội dung của backend để kiểm tra phần hiển thị. Xem thêm <a href=\"/dat-lich\">trang đặt lịch</a> hoặc <a href=\"https://support.example.com\" rel=\"noopener nofollow\" target=\"_blank\">trang của hãng</a>."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Chuẩn bị trước khi đem máy đi sửa",
+            "anchor": "chuan-bi-truoc-khi-dem-may-di-sua"
+          },
+          {
+            "type": "list",
+            "style": "ordered",
+            "items": [
+              {
+                "html": "Sao lưu dữ liệu quan trọng ra ổ ngoài hoặc đám mây.",
+                "items": []
+              },
+              {
+                "html": "Ghi lại mật khẩu đăng nhập hoặc tạo tài khoản tạm.",
+                "items": [
+                  {
+                    "html": "Windows: tạo tài khoản <em>Local</em>.",
+                    "items": []
+                  },
+                  {
+                    "html": "macOS: bật tài khoản khách.",
+                    "items": []
+                  }
+                ]
+              },
+              {
+                "html": "Tháo USB, thẻ nhớ và phụ kiện không cần thiết.",
+                "items": []
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "html": "Danh sách kiểm tra nhanh",
+            "anchor": "danh-sach-kiem-tra-nhanh"
+          },
+          {
+            "type": "list",
+            "style": "checklist",
+            "items": [
+              {
+                "html": "Đã sao lưu dữ liệu",
+                "checked": true,
+                "items": []
+              },
+              {
+                "html": "Đã ghi lại mật khẩu",
+                "checked": true,
+                "items": []
+              },
+              {
+                "html": "Đã sạc đầy pin",
+                "checked": false,
+                "items": []
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "style": "unordered",
+            "items": [
+              {
+                "html": "Máy nóng, quạt kêu to",
+                "items": []
+              },
+              {
+                "html": "Pin tụt nhanh",
+                "items": [
+                  {
+                    "html": "Kiểm tra độ chai pin",
+                    "items": [
+                      {
+                        "html": "Dùng <code>powercfg</code> trên Windows",
+                        "items": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "quote",
+            "html": "Sao lưu trước khi sửa là cách rẻ nhất để không mất dữ liệu.",
+            "captionHtml": "Đội kỹ thuật <b>LAPBEE</b>"
+          },
+          {
+            "type": "image",
+            "image": {
+              "url": "/images/cover-placeholder.webp",
+              "width": 1200,
+              "height": 800,
+              "alt": "Ảnh minh hoạ trong bài"
+            },
+            "captionHtml": "Ảnh minh hoạ (<em>mock</em>)",
+            "stretched": false
+          },
+          {
+            "type": "divider"
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Kiểm tra pin trên Windows",
+            "anchor": "kiem-tra-pin-tren-windows"
+          },
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "powercfg /batteryreport\n# Mở file battery-report.html vừa tạo"
+          },
+          {
+            "type": "code",
+            "language": "typescript",
+            "code": "const health = (full: number, design: number) =>\n  Math.round((full / design) * 100); // \"<script>\" chỉ là chữ"
+          },
+          {
+            "type": "table",
+            "withHeadings": true,
+            "rows": [
+              ["Triệu chứng", "Nên làm"],
+              ["Máy nóng, quạt kêu to", "Vệ sinh, thay <b>keo tản nhiệt</b>"],
+              ["Pin tụt nhanh", "Kiểm tra độ chai pin"]
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "info",
+            "title": "Lưu ý",
+            "html": "Kiểm tra và báo giá <strong>miễn phí</strong>."
+          },
+          {
+            "type": "callout",
+            "variant": "tip",
+            "title": "",
+            "html": "Mang theo sạc khi mang máy đến xưởng."
+          },
+          {
+            "type": "callout",
+            "variant": "warning",
+            "title": "Pin phồng",
+            "html": "Ngừng sạc ngay nếu thấy pin phồng."
+          },
+          {
+            "type": "callout",
+            "variant": "danger",
+            "title": "Vào nước",
+            "html": "Không bật máy khi máy vừa vào nước."
+          },
+          {
+            "type": "heading",
+            "level": 4,
+            "html": "Ghi chú thêm",
+            "anchor": "ghi-chu-them"
+          },
+          {
+            "type": "paragraph",
+            "html": "Bài mẫu không nhúng video bên ngoài; khối <code>embed</code> nằm ở bài [MOCK]."
+          }
+        ]
+      },
       "seo": {
         "title": "Chuẩn bị gì trước khi mang máy đi sửa?",
-        "description": "Ba bước sao lưu, ghi mật khẩu và tháo phụ kiện trước khi mang laptop đi sửa."
+        "description": "Ba bước sao lưu, ghi mật khẩu và tháo phụ kiện trước khi mang laptop đi sửa.",
+        "noindex": false
       },
-      "publishedAt": "2025-07-01T08:00:00.000+07:00",
-      "updatedAt": "2025-07-01T08:00:00.000+07:00",
       "status": "published"
     },
     {
       "slug": "mau-kiem-tra-sanitize-html",
-      "title": "[MOCK] Bài mẫu kiểm tra sanitize HTML",
-      "excerpt": "Nội dung chứa script, onerror, javascript: — dùng để kiểm tra làm sạch HTML.",
+      "title": "[MOCK] Bài mẫu kiểm tra làm sạch HTML",
+      "excerpt": "Khối nội dung chứa script, onerror, javascript: — dùng để kiểm tra lớp làm sạch thứ hai.",
+      "date": "2025-06-01",
+      "featured": false,
+      "kw": "mock",
       "category": {
         "slug": "tin-tuc",
         "name": "Tin tức"
       },
-      "featured": false,
-      "cover": {
-        "url": "/images/cover-placeholder.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Ảnh minh hoạ: Bài mẫu kiểm tra sanitize"
+      "cover": null,
+      "readingMinutes": 1,
+      "publishedAt": "2025-06-01T08:00:00.000+07:00",
+      "updatedAt": "2025-06-01T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "heading",
+            "level": 2,
+            "html": "Nội dung HTML độc hại <img src=x onerror=alert(1)>",
+            "anchor": "noi-dung-html-doc-hai"
+          },
+          {
+            "type": "paragraph",
+            "html": "Bài mẫu để kiểm tra lớp làm sạch thứ hai. Không có hộp thoại nào bật lên nghĩa là ổn.<script>alert(\"xss\")</script>"
+          },
+          {
+            "type": "paragraph",
+            "html": "<a href=\"javascript:alert(1)\">Link javascript:</a> · <span onclick=\"alert(1)\" style=\"color:red\">span có onclick</span> · <img src=\"x\" onerror=\"alert(1)\">"
+          },
+          {
+            "type": "code",
+            "language": "html",
+            "code": "<script>alert(\"đây là chữ, không chạy\")</script>"
+          },
+          {
+            "type": "callout",
+            "variant": "không-hợp-lệ",
+            "title": "<b>title là chữ thuần</b>",
+            "html": "variant lạ → hiển thị như info"
+          },
+          {
+            "type": "table",
+            "withHeadings": false,
+            "rows": [
+              [
+                "<iframe src=\"https://evil.example\"></iframe>ô 1",
+                "<a href=\"https://evil.example\" target=\"_top\">ô 2</a>"
+              ]
+            ]
+          },
+          {
+            "type": "embed",
+            "service": "youtube",
+            "id": "x",
+            "embedUrl": "https://evil.example/embed/x",
+            "width": 580,
+            "height": 320,
+            "captionHtml": "Embed host lạ (bị bỏ)"
+          },
+          {
+            "type": "embed",
+            "service": "youtube",
+            "id": "dQw4w9WgXcQ",
+            "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            "width": 580,
+            "height": 320,
+            "captionHtml": "Khối embed hợp lệ (mẫu)"
+          }
+        ]
       },
-      "contentFormat": "html",
-      "content": "<h1>Tiêu đề h1 trong nội dung (sẽ thành h2)</h1><p>Bài mẫu chứa HTML độc hại để kiểm tra sanitize. Nếu trang hiển thị bình thường và không có hộp thoại nào bật lên thì sanitize đang hoạt động.</p><script>alert(\"xss script\")</script><p onclick=\"alert(1)\" style=\"color:red\">Đoạn có onclick và style (bị bỏ thuộc tính).</p><p><img src=\"x\" onerror=\"alert('xss img')\"> ← ảnh có onerror (bị bỏ).</p><p><a href=\"javascript:alert(1)\">Link javascript:</a> · <a href=\"https://example.com\" target=\"_blank\">Link ngoài</a> · <a href=\"/dat-lich\">Link nội bộ</a></p><iframe src=\"https://example.com\"></iframe><form action=\"https://example.com\"><input name=\"password\"></form><h2>Danh sách</h2><ul><li>Mục một</li><li>Mục hai</li></ul>",
       "seo": {
-        "title": "[MOCK] Bài mẫu kiểm tra sanitize HTML",
+        "title": "[MOCK] Bài mẫu kiểm tra làm sạch HTML",
         "description": "Bài mẫu của mock server.",
         "noindex": true
       },
-      "publishedAt": "2025-06-01T08:00:00.000+07:00",
-      "updatedAt": "2025-06-01T08:00:00.000+07:00",
       "status": "published"
     },
     {
       "slug": "ban-nhap-chua-dang",
       "title": "Bản nháp chưa đăng",
-      "excerpt": "Bài ở trạng thái draft — không được hiển thị (404).",
+      "excerpt": "Bài nháp — backend trả 404.",
+      "date": null,
+      "featured": false,
+      "kw": "",
       "category": {
         "slug": "tin-tuc",
         "name": "Tin tức"
       },
-      "featured": false,
-      "cover": {
-        "url": "/images/cover-placeholder.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Ảnh minh hoạ: Bản nháp"
-      },
-      "contentFormat": "html",
-      "content": "<p>Nháp.</p>",
-      "seo": {
-        "title": "Bản nháp",
-        "description": "Nháp"
-      },
+      "cover": null,
+      "readingMinutes": 1,
       "publishedAt": "2026-11-17T08:00:00.000+07:00",
       "updatedAt": "2026-11-17T08:00:00.000+07:00",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "html": "Nháp."
+          }
+        ]
+      },
+      "seo": {
+        "title": "Bản nháp",
+        "description": "Nháp",
+        "noindex": false
+      },
       "status": "draft"
     }
   ]

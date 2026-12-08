@@ -7,8 +7,10 @@ import { Text } from './common';
  * Khớp hợp đồng `Seo` trong brief: { title, description, ogImage?, canonical?, noindex? }.
  */
 export const Seo = z.object({
-  title: Text.max(70, 'title nên ≤ 70 ký tự'),
-  description: Text.max(200, 'description nên ≤ 200 ký tự'),
+  // Giới hạn cứng rộng: dữ liệu từ admin dài hơn khuyến nghị không làm vỡ trang.
+  // Khuyến nghị (title ≤ 70, description ≤ 200) kiểm cho nội dung tĩnh ở tests/content.
+  title: Text.max(300),
+  description: Text.max(500),
   /** URL ảnh Open Graph (https://… hoặc /đường-dẫn trong public/). */
   ogImage: z
     .string()

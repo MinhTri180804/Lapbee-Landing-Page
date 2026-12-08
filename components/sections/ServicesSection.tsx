@@ -10,6 +10,7 @@ type ServicesSectionProps = { data: SectionData<'home', 'services'> };
 
 /** Lưới dịch vụ. `anchor` là id để CTA "Xem dịch vụ" (#…) cuộn tới. */
 export function ServicesSection({ data }: ServicesSectionProps) {
+  if (data.items.length === 0) return null;
   return (
     <section
       id={data.anchor}
@@ -27,8 +28,8 @@ export function ServicesSection({ data }: ServicesSectionProps) {
           <Card key={item.title} as="li" padding={28} className={styles.card}>
             <Icon name={item.icon} size={28} />
             <h3 className={styles.title}>{item.title}</h3>
-            <p className={styles.desc}>{item.description}</p>
-            <span className="lb-label">{item.time}</span>
+            {item.description && <p className={styles.desc}>{item.description}</p>}
+            {item.time && <span className="lb-label">{item.time}</span>}
           </Card>
         ))}
       </ul>

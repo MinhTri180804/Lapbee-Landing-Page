@@ -1,0 +1,330 @@
+{
+  "settings": {
+    "name": "LAPBEE",
+    "phone": "1900 0000",
+    "email": "hotro@lapbee.example",
+    "hours": "08:00 – 20:00, Thứ 2 – Chủ nhật",
+    "address": "123 Đường Mẫu, Quận 1, TP. Hồ Chí Minh",
+    "seoTitle": "LAPBEE — Trung tâm sửa chữa máy tính từ 2012",
+    "seoDesc": "Sửa laptop, MacBook, PC, cứu dữ liệu và bảo trì IT cho doanh nghiệp. Kiểm tra, báo giá miễn phí, bảo hành bằng văn bản.",
+    "showEyebrow": true,
+    "eyebrow": "Đang nhận máy · 08:00 – 20:00, Thứ 2 – Chủ nhật",
+    "h1a": "Máy hỏng,",
+    "h1b": "đã có",
+    "h1hl": "LAPBEE",
+    "lead": "Trung tâm sửa chữa thiết bị công nghệ và máy tính uy tín, được nhiều sự tin tưởng, có hơn 14 năm kinh nghiệm, được thành lập từ năm 2012.",
+    "cta1": "Đặt lịch sửa chữa",
+    "cta2": "Xem dịch vụ",
+    "stats": [
+      {
+        "v": "2012",
+        "l": "Thành lập với tên LAPPY"
+      },
+      {
+        "v": "14+",
+        "l": "Năm kinh nghiệm"
+      },
+      {
+        "v": "0đ",
+        "l": "Phí kiểm tra, báo giá"
+      },
+      {
+        "v": "Văn bản",
+        "l": "Phiếu bảo hành rõ ràng"
+      }
+    ],
+    "heroImage": {
+      "url": "/images/cover-placeholder.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": ""
+    },
+    "heroImageLabel": "ẢNH XƯỞNG SỬA CHỮA",
+    "bizEyebrow": "Doanh nghiệp",
+    "bizTitle": "Bộ phận IT thuê ngoài cho văn phòng của bạn.",
+    "bizLead": "Bảo trì định kỳ, xử lý sự cố tại chỗ và báo cáo tình trạng thiết bị hằng tháng.",
+    "bizCta": "Liên hệ tư vấn",
+    "showBizPhone": true,
+    "bizPoints": [
+      "Hợp đồng bảo trì theo quý hoặc năm",
+      "Kỹ thuật viên phụ trách riêng",
+      "Xuất hoá đơn VAT",
+      "Ưu tiên xử lý trong ngày"
+    ],
+    "processEyebrow": "Quy trình",
+    "processTitle": "Bốn bước,\nkhông bất ngờ.",
+    "processLead": "Bạn luôn biết máy mình đang ở đâu và chi phí là bao nhiêu.",
+    "processCta": "Bắt đầu bước 1",
+    "processSteps": [
+      {
+        "icon": "phone-call",
+        "title": "Tiếp nhận",
+        "desc": "Mô tả lỗi qua điện thoại hoặc mang máy đến trung tâm. Gọi hotline, nhắn tin hoặc mang máy trực tiếp đến trung tâm.",
+        "badge": "~ 5 phút"
+      },
+      {
+        "icon": "scan-search",
+        "title": "Kiểm tra miễn phí",
+        "desc": "Kỹ thuật viên chẩn đoán và báo giá trước khi làm. Báo giá bằng văn bản, kèm nguyên nhân lỗi.",
+        "badge": "0đ · miễn phí"
+      },
+      {
+        "icon": "wrench",
+        "title": "Sửa chữa",
+        "desc": "Chỉ tiến hành khi bạn đồng ý. Theo dõi tiến độ qua mã phiếu. Tra cứu tiến độ bất kỳ lúc nào.",
+        "badge": "Theo mã phiếu"
+      },
+      {
+        "icon": "shield-check",
+        "title": "Bàn giao & bảo hành",
+        "desc": "Kiểm tra cùng bạn, phiếu bảo hành bằng văn bản. Ghi rõ linh kiện và thời hạn.",
+        "badge": "Bảo hành văn bản"
+      }
+    ],
+    "servicesTitle": "Dịch vụ",
+    "servicesIntro": "Một nơi cho toàn bộ thiết bị công nghệ của bạn và doanh nghiệp.",
+    "servicesCta": "Nhận báo giá",
+    "postsTitle": "Bài đăng mới",
+    "postsCta": "Tất cả bài đăng",
+    "postsCount": 3,
+    "teamSeoTitle": "Đội ngũ kỹ thuật viên",
+    "teamSeoDesc": "Kỹ thuật viên LAPBEE làm việc theo chuyên môn: mainboard, MacBook, cứu dữ liệu, phần cứng. Báo giá trước, giải thích rõ lỗi, bảo hành bằng văn bản.",
+    "teamEyebrow": "Đội ngũ",
+    "teamTitle": "Những người giữ cho máy của bạn hoạt động.",
+    "teamLead": "Kỹ thuật viên LAPBEE làm việc theo chuyên môn: mỗi thiết bị đến tay người hiểu nó nhất.",
+    "principlesLabel": "Nguyên tắc",
+    "principlesTitle": "Cách chúng tôi\nlàm việc.",
+    "principlesIntro": "Ba cam kết mọi kỹ thuật viên LAPBEE giữ với từng chiếc máy, từ 2012 đến nay.",
+    "principles": [
+      {
+        "icon": "receipt-text",
+        "title": "Báo giá trước",
+        "desc": "Không sửa khi bạn chưa đồng ý chi phí.",
+        "proof": "Phiếu báo giá có chữ ký"
+      },
+      {
+        "icon": "message-square-text",
+        "title": "Nói rõ lỗi",
+        "desc": "Giải thích nguyên nhân bằng ngôn ngữ dễ hiểu, kèm hình ảnh linh kiện.",
+        "proof": "Ảnh linh kiện trước & sau"
+      },
+      {
+        "icon": "shield-check",
+        "title": "Bảo hành thật",
+        "desc": "Phiếu bảo hành bằng văn bản, ghi rõ linh kiện và thời hạn.",
+        "proof": "Bảo hành bằng văn bản"
+      }
+    ],
+    "journeySeoTitle": "Hành trình từ LAPPY đến LAPBEE",
+    "journeySeoDesc": "Từ một quầy sửa laptop năm 2012 đến trung tâm sửa chữa với xưởng mainboard và phòng cứu dữ liệu. Hơn 14 năm, một cách làm việc: cẩn thận và minh bạch.",
+    "journeyEyebrow": "Hành trình · 2012 → 2026",
+    "journeyTitle": "Từ LAPPY đến LAPBEE.",
+    "journeyLead": "Hơn 14 năm, một cách làm việc: cẩn thận, minh bạch và tôn trọng thiết bị của khách hàng.",
+    "journeyCtaTitle": "Chương tiếp theo bắt đầu với chiếc máy của bạn.",
+    "journeyCta": "Đặt lịch sửa"
+  },
+  "services": [
+    {
+      "icon": "laptop",
+      "title": "Sửa laptop",
+      "desc": "Chẩn đoán lỗi nguồn, mainboard, bản lề, bàn phím cho mọi hãng.",
+      "time": "Từ 1 giờ"
+    },
+    {
+      "icon": "apple",
+      "title": "MacBook & iMac",
+      "desc": "Thay pin, màn hình Retina, sửa lỗi logic board, vệ sinh tản nhiệt.",
+      "time": "Từ 2 giờ"
+    },
+    {
+      "icon": "monitor",
+      "title": "Thay màn hình",
+      "desc": "Màn hình chính hãng và tương đương, kiểm tra điểm chết trước khi giao.",
+      "time": "Từ 45 phút"
+    },
+    {
+      "icon": "hard-drive",
+      "title": "Cứu dữ liệu",
+      "desc": "Khôi phục dữ liệu ổ HDD, SSD, thẻ nhớ trong phòng sạch.",
+      "time": "Báo sau kiểm tra"
+    },
+    {
+      "icon": "cpu",
+      "title": "Nâng cấp & lắp ráp",
+      "desc": "Nâng RAM, SSD, card đồ hoạ; build PC theo nhu cầu công việc.",
+      "time": "Trong ngày"
+    },
+    {
+      "icon": "building-2",
+      "title": "Dịch vụ doanh nghiệp",
+      "desc": "Bảo trì định kỳ, hợp đồng IT, xử lý sự cố tại văn phòng.",
+      "time": "Theo hợp đồng"
+    }
+  ],
+  "team": [
+    {
+      "name": "Nguyễn Minh Khoa",
+      "role": "Nhà sáng lập · Giám đốc",
+      "since": 2012,
+      "bio": "Mở quầy sửa laptop đầu tiên năm 2012.",
+      "photo": null
+    },
+    {
+      "name": "Trần Thu Hà",
+      "role": "Trưởng phòng kỹ thuật",
+      "since": 2014,
+      "bio": "Phụ trách quy trình kiểm tra và báo giá.",
+      "photo": null
+    },
+    {
+      "name": "Lê Quốc Bảo",
+      "role": "Chuyên gia mainboard",
+      "since": 2015,
+      "bio": "Hàn chip BGA, sửa lỗi nguồn khó.",
+      "photo": null
+    },
+    {
+      "name": "Phạm Ngọc Anh",
+      "role": "Chăm sóc khách hàng",
+      "since": 2017,
+      "bio": "",
+      "photo": null
+    },
+    {
+      "name": "Võ Đức Thịnh",
+      "role": "Kỹ thuật viên MacBook",
+      "since": 2018,
+      "bio": "Thay pin, màn hình Retina, logic board.",
+      "photo": null
+    },
+    {
+      "name": "Đặng Mỹ Linh",
+      "role": "Phụ trách doanh nghiệp",
+      "since": 2020,
+      "bio": "",
+      "photo": null
+    },
+    {
+      "name": "Huỳnh Gia Huy",
+      "role": "Cứu dữ liệu",
+      "since": 2021,
+      "bio": "Khôi phục dữ liệu trong phòng sạch.",
+      "photo": null
+    },
+    {
+      "name": "Bùi Thanh Tâm",
+      "role": "Kỹ thuật viên phần cứng",
+      "since": 2023,
+      "bio": "",
+      "photo": null
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2012",
+      "title": "LAPPY ra đời",
+      "body": "Một quầy sửa laptop nhỏ với hai kỹ thuật viên và một cam kết: báo giá trước, sửa sau.",
+      "media": "photos",
+      "quote": null,
+      "photos": [
+        {
+          "label": "QUẦY SỬA ĐẦU TIÊN · 2012",
+          "image": null
+        }
+      ]
+    },
+    {
+      "year": "2015",
+      "title": "Mở xưởng mainboard",
+      "body": "Đầu tư thiết bị hàn chip BGA, nhận sửa các lỗi mà nơi khác từ chối.",
+      "media": "photos",
+      "quote": null,
+      "photos": [
+        {
+          "label": "XƯỞNG MAINBOARD",
+          "image": {
+            "url": "/images/cover-placeholder.webp",
+            "width": 1200,
+            "height": 800,
+            "alt": "Xưởng mainboard (ảnh mẫu)"
+          }
+        },
+        {
+          "label": "MÁY HÀN BGA",
+          "image": null
+        }
+      ]
+    },
+    {
+      "year": "2018",
+      "title": "Phục vụ doanh nghiệp",
+      "body": "Ký những hợp đồng bảo trì IT đầu tiên cho văn phòng và trường học.",
+      "media": "quote",
+      "quote": {
+        "text": "Lần đầu ký hợp đồng với một văn phòng 40 máy, chúng tôi hiểu rằng doanh nghiệp không cần người sửa nhanh nhất, mà cần người đến đúng hẹn mỗi lần.",
+        "by": "Nguyễn Minh Khoa",
+        "role": "Nhà sáng lập"
+      },
+      "photos": []
+    },
+    {
+      "year": "2021",
+      "title": "Đổi tên thành LAPBEE",
+      "body": "Thương hiệu mới, cùng đội ngũ và cách làm việc cũ — cẩn thận như một tổ ong.",
+      "media": "photos",
+      "quote": null,
+      "photos": [
+        {
+          "label": "BIỂN HIỆU LAPBEE MỚI",
+          "image": null
+        },
+        {
+          "label": "ĐỘI NGŨ 2021",
+          "image": null
+        },
+        {
+          "label": "QUẦY TIẾP NHẬN MỚI",
+          "image": null
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "title": "Phòng cứu dữ liệu",
+      "body": "Phòng sạch chuyên dụng cho ổ cứng và SSD hư hỏng vật lý.",
+      "media": "photos",
+      "quote": null,
+      "photos": [
+        {
+          "label": "PHÒNG SẠCH",
+          "image": null
+        },
+        {
+          "label": "Ổ CỨNG HƯ HỎNG",
+          "image": null
+        },
+        {
+          "label": "THIẾT BỊ ĐỌC CHIP",
+          "image": null
+        },
+        {
+          "label": "KỸ THUẬT VIÊN LÀM VIỆC",
+          "image": null
+        },
+        {
+          "label": "KHU LƯU TRỮ",
+          "image": null
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "title": "14 năm",
+      "body": "Tiếp tục mở rộng dịch vụ và chia sẻ kiến thức qua chuyên mục bài đăng.",
+      "media": "none",
+      "quote": null,
+      "photos": []
+    }
+  ],
+  "publishedAt": "2026-12-01T09:00:00.000+07:00"
+}

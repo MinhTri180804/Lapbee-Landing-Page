@@ -4,15 +4,18 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import type { PageSource } from '@/content/adapters/types';
+import type { ApiSource } from '@/content/adapters/types';
 import { staticSource } from '@/content/adapters/static';
 import { resolvePageContent, resolveSiteSettings } from '@/content/resolve';
 import { PAGE_SLUGS } from '@/content/schemas/pages';
 import { routes } from '@/lib/routes';
 
-const noApi: PageSource = {
-  getPage: () => {
+const noApi: ApiSource = {
+  getPageOverrides: () => {
     throw new Error('Không được gọi API khi trang toàn nguồn static');
+  },
+  getSiteOverrides: () => {
+    throw new Error('Không được gọi API khi nguồn static');
   },
 };
 
@@ -46,14 +49,13 @@ describe('nội dung tĩnh', () => {
         apiSource: noApi,
       },
     );
-    expect(page.seo.title).toBeTruthy();
+    // Khuyến nghị SEO cho nội dung tĩnh (schema chỉ chặn giới hạn cứng rộng hơn).
+    expect(page.seo.title.length, 'title nên ≤ 70 ký tự').toBeLessThanOrEqual(70);
+    expect(page.seo.description.length, 'description nên ≤ 200 ký tự').toBeLessThanOrEqual(200);
   });
 
   it('content/site.ts đúng schema', async () => {
-    const site = await resolveSiteSettings('static', {
-      staticSource,
-      apiSource: { getSite: () => Promise.reject(new Error('không dùng')) },
-    });
+    const site = await resolveSiteSettings('static', { staticSource, apiSource: noApi });
     expect(site.nav.length).toBeGreaterThan(0);
   });
 

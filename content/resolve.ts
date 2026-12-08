@@ -1,15 +1,9 @@
-import type { PageSource, SiteSource } from './adapters/types';
-import {
-  PageSchemas,
-  type PageContent,
-  type PageSlug,
-  type RemotePage,
-  type SectionKey,
-} from './schemas/pages';
+import type { ApiSource, StaticSource } from './adapters/types';
+import { PageSchemas, type PageContent, type PageSlug, type SectionKey } from './schemas/pages';
 import { SiteSettings, type TSiteSettings } from './schemas/site';
 import type { ContentSource, PageSourceConfig } from './sources.config';
 
-/** Cấu hình nguồn sai với dữ liệu thực tế (vd. section 'api' nhưng backend không trả). */
+/** Cấu hình nguồn sai với dữ liệu thực tế (vd. section 'api' nhưng backend không có dữ liệu). */
 export class ContentSourceError extends Error {
   override name = 'ContentSourceError';
 }
@@ -27,16 +21,18 @@ function sourceOf<S extends PageSlug>(
   return config.sections?.[key] ?? config.default;
 }
 
-type Sources = { staticSource: PageSource; apiSource: PageSource };
+type Sources = { staticSource: StaticSource; apiSource: ApiSource };
 
 /**
  * Lõi của content layer (thuần, nhận nguồn qua tham số để test được).
  *
  * 1. Luôn đọc + validate nội dung tĩnh (sai cấu trúc → lỗi zod có đường dẫn field).
  * 2. Nếu không phần nào dùng 'api' → trả nội dung tĩnh, KHÔNG gọi mạng (trang là SSG thuần).
- * 3. Ngược lại gọi API một lần, validate theo schema `remote` (section có mặt phải đủ),
- *    rồi lấy từng section/seo theo cấu hình. Section 'api' mà backend không trả → throw.
- * 4. Validate lại toàn trang.
+ * 3. Ngược lại lấy phần ghi đè từ backend (`GET /site`, content/adapters/api.ts):
+ *    - `null` (site chưa xuất bản) → nội dung tĩnh;
+ *    - section 'api' → `override(sectionTĩnh)` (backend chỉ thay field nó sở hữu);
+ *      section 'api' mà backend không có dữ liệu → throw (cấu hình sai).
+ * 4. Validate lại toàn trang (dữ liệu backend sai ràng buộc → throw, giữ cache cũ).
  */
 export async function resolvePageContent<S extends PageSlug>(
   slug: S,
@@ -44,7 +40,7 @@ export async function resolvePageContent<S extends PageSlug>(
   { staticSource, apiSource }: Sources,
 ): Promise<PageContent<S>> {
   const schema = PageSchemas[slug];
-  const localResult = schema.full.safeParse(await staticSource.getPage(slug));
+  const localResult = schema.safeParse(await staticSource.getPage(slug));
   if (!localResult.success) {
     throw new ContentSourceError(
       `Nội dung tĩnh content/pages/${slug}.ts sai cấu trúc:\n${formatIssues(localResult.error.issues)}`,
@@ -53,53 +49,62 @@ export async function resolvePageContent<S extends PageSlug>(
   const local = localResult.data as PageContent<S>;
   if (!usesApi(config)) return local;
 
-  const remoteResult = schema.remote.safeParse(await apiSource.getPage(slug));
-  if (!remoteResult.success) {
+  const overrides = await apiSource.getPageOverrides(slug);
+  if (overrides === null) return local;
+
+  // Duyệt section theo key dạng bản ghi chung; kết quả cuối được validate lại bằng schema đầy đủ.
+  const localSections = local.sections as Record<string, unknown>;
+  const sections: Record<string, unknown> = { ...localSections };
+  for (const key of Object.keys(localSections) as Array<SectionKey<S>>) {
+    if (sourceOf(config, key) !== 'api') continue;
+    const override = overrides.sections[key];
+    if (!override) {
+      throw new ContentSourceError(
+        `Section "${slug}.${key}" cấu hình nguồn 'api' nhưng GET /site không có dữ liệu cho section này ` +
+          '(xem content/adapters/site-overrides.ts)',
+      );
+    }
+    sections[key] = override(localSections[key]);
+  }
+
+  const seo =
+    (config.seo ?? config.default) === 'api'
+      ?{ ...local.seo, ...stripUndefined(overrides.seo ?? {}) }
+      : local.seo;
+
+  const merged = schema.safeParse({ seo, sections });
+  if (!merged.success) {
     throw new ContentSourceError(
-      `GET /pages/${slug} sai schema:\n${formatIssues(remoteResult.error.issues)}`,
+      `Dữ liệu GET /site không hợp lệ cho trang "${slug}":\n${formatIssues(merged.error.issues)}`,
     );
   }
-  const remote = remoteResult.data as RemotePage<S>;
-  // Duyệt section theo key dạng bản ghi chung; kết quả cuối được validate lại bằng schema đầy đủ.
-  const remoteSections = remote.sections as Record<string, unknown>;
-  const sections: Record<string, unknown> = { ...local.sections };
-  for (const key of Object.keys(local.sections) as Array<SectionKey<S>>) {
-    if (sourceOf(config, key) !== 'api') continue;
-    const value = remoteSections[key];
-    if (value === undefined) {
-      throw new ContentSourceError(
-        `Section "${slug}.${key}" cấu hình nguồn 'api' nhưng GET /pages/${slug} không trả section này`,
-      );
-    }
-    sections[key] = value;
-  }
-
-  let seo = local.seo;
-  if ((config.seo ?? config.default) === 'api') {
-    if (!remote.seo) {
-      throw new ContentSourceError(
-        `SEO của "${slug}" cấu hình nguồn 'api' nhưng GET /pages/${slug} không trả "seo"`,
-      );
-    }
-    seo = remote.seo;
-  }
-
-  return schema.full.parse({ seo, sections }) as PageContent<S>;
+  return merged.data as PageContent<S>;
 }
 
-/** Thông tin chung của site theo nguồn cấu hình. */
+/** Thông tin chung của site: nội dung tĩnh, ghi đè field backend có khi nguồn là 'api'. */
 export async function resolveSiteSettings(
   source: ContentSource,
-  sources: { staticSource: SiteSource; apiSource: SiteSource },
+  sources: Sources,
 ): Promise<TSiteSettings> {
-  const raw =
-    source === 'api' ? await sources.apiSource.getSite() : await sources.staticSource.getSite();
-  const result = SiteSettings.safeParse(raw);
-  if (!result.success) {
-    const where = source === 'api' ? 'GET /site' : 'content/site.ts';
-    throw new ContentSourceError(`${where} sai cấu trúc:\n${formatIssues(result.error.issues)}`);
+  const local = SiteSettings.safeParse(await sources.staticSource.getSite());
+  if (!local.success) {
+    throw new ContentSourceError(
+      `content/site.ts sai cấu trúc:\n${formatIssues(local.error.issues)}`,
+    );
   }
-  return result.data;
+  if (source !== 'api') return local.data;
+
+  const overrides = await sources.apiSource.getSiteOverrides();
+  if (overrides === null) return local.data;
+  const merged = SiteSettings.safeParse({ ...local.data, ...overrides });
+  if (!merged.success) {
+    throw new ContentSourceError(`GET /site sai ràng buộc:\n${formatIssues(merged.error.issues)}`);
+  }
+  return merged.data;
+}
+
+function stripUndefined<T extends object>(value: T): Partial<T> {
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as Partial<T>;
 }
 
 function formatIssues(issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>): string {

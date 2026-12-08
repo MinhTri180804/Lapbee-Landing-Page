@@ -11,10 +11,21 @@ const logFetches = process.env.LOG_FETCHES === 'true';
 /** Chế độ mock (chỉ dev/test): cho phép ảnh từ mock server trên localhost. */
 const useMockApi = process.env.USE_MOCK_API === 'true';
 const MOCK_ORIGINS = ['http://localhost:4010', 'http://127.0.0.1:4010'];
+/** Backend lưu ảnh trên Cloudinary (PublicImage.url) — luôn cho phép. */
+const BACKEND_IMAGE_ORIGINS = ['https://res.cloudinary.com'];
 
-/** Host ảnh từ backend: host của API_BASE_URL + danh sách IMAGE_HOSTS (phân tách bằng dấu phẩy). */
+/** Backend chạy trên máy (dev): ảnh ở http://localhost:<port>/media-files/… */
+const isLocalBackend = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(
+  process.env.API_BASE_URL ?? '',
+);
+
+/**
+ * Host ảnh từ backend: Cloudinary + origin của API_BASE_URL (ảnh `/media-files` khi backend chạy
+ * local) + danh sách IMAGE_HOSTS (phân tách bằng dấu phẩy).
+ */
 function imageRemotePatterns(): URL[] {
   const origins = [
+    ...BACKEND_IMAGE_ORIGINS,
     process.env.API_BASE_URL,
     ...(process.env.IMAGE_HOSTS ?? '').split(','),
     ...(useMockApi ? MOCK_ORIGINS : []),
@@ -47,8 +58,9 @@ const nextConfig: NextConfig = {
     unoptimized: imageUnoptimized,
     formats: ['image/avif', 'image/webp'],
     remotePatterns: imageRemotePatterns(),
-    // Bộ tối ưu ảnh mặc định chặn IP nội bộ (chống SSRF). Chỉ mở khi chạy với mock trên localhost.
-    ...(useMockApi ? { dangerouslyAllowLocalIP: true } : {}),
+    // Bộ tối ưu ảnh mặc định chặn IP nội bộ (chống SSRF). Chỉ mở khi dev với mock hoặc backend
+    // trên localhost — build production (API_BASE_URL là domain thật) không bao giờ bật.
+    ...(useMockApi || isLocalBackend ? { dangerouslyAllowLocalIP: true } : {}),
   },
   ...(logFetches ? { logging: { fetches: { fullUrl: true } } } : {}),
   rewrites: async () => getRewrites(),

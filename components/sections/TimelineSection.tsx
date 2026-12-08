@@ -14,6 +14,16 @@ type Chapter = SectionData<'journey', 'timeline'>['chapters'][number];
 /** id neo của một chương (link từ thanh năm, chạy được cả khi tắt JS). */
 export const chapterId = (year: string) => `nam-${year}`;
 
+/** id duy nhất cho từng chương: `nam-2015`, mốc trùng năm → `nam-2015-2`, … */
+function chapterIds(years: readonly string[]): string[] {
+  const seen = new Map<string, number>();
+  return years.map((year) => {
+    const n = (seen.get(year) ?? 0) + 1;
+    seen.set(year, n);
+    return n === 1 ? chapterId(year) : `${chapterId(year)}-${n}`;
+  });
+}
+
 const SIZES_HALF = '(max-width: 820px) 100vw, 40vw';
 
 function PhotoList({ photos, layout }: { photos: PhotoData[]; layout: 'n2' | 'n3' }) {
@@ -21,7 +31,7 @@ function PhotoList({ photos, layout }: { photos: PhotoData[]; layout: 'n2' | 'n3
   return (
     <ul className={cx(styles.photos, styles[layout])}>
       {photos.map((p, i) => (
-        <li key={p.label}>
+        <li key={`${i}-${p.label}`}>
           <PhotoFrame
             image={p.image}
             label={p.label}
@@ -49,9 +59,9 @@ function ChapterMedia({ chapter }: { chapter: Chapter }) {
         </span>
         <blockquote>{chapter.quote.text}</blockquote>
         <figcaption>
-          <span className={styles.quoteBy}>{chapter.quote.author}</span>
+          {chapter.quote.author && <span className={styles.quoteBy}>{chapter.quote.author}</span>}
           <span className="lb-label">
-            {chapter.quote.role} · {chapter.year}
+            {[chapter.quote.role, chapter.year].filter(Boolean).join(' · ')}
           </span>
         </figcaption>
       </figure>
@@ -78,29 +88,31 @@ function ChapterMedia({ chapter }: { chapter: Chapter }) {
 /** Dòng thời gian Hành trình: thanh năm dính trên cùng + các chương. */
 export function TimelineSection({ data }: TimelineSectionProps) {
   const chapters = data.chapters;
+  if (chapters.length === 0) return null;
   const last = chapters.length - 1;
+  const ids = chapterIds(chapters.map((c) => c.year));
   return (
     <section aria-labelledby="timeline-title">
       <h2 id="timeline-title" className="lb-sr-only">
         {data.heading}
       </h2>
       <TimelineRail
-        items={chapters.map((c) => ({ year: c.year, title: c.title, id: chapterId(c.year) }))}
+        items={chapters.map((c, i) => ({ year: c.year, title: c.title, id: ids[i]! }))}
       />
       <div className="lb-container" data-timeline>
         {chapters.map((c, i) => {
           const textOnly = c.photos.length === 0;
           return (
             <article
-              key={c.year}
-              id={chapterId(c.year)}
+              key={ids[i]}
+              id={ids[i]}
               data-chapter={i}
               className={cx(
                 styles.chapter,
                 i % 2 === 1 && styles.flip,
                 textOnly && styles.textOnly,
               )}
-              aria-labelledby={`${chapterId(c.year)}-title`}
+              aria-labelledby={`${ids[i]}-title`}
             >
               <div className={styles.yearCol}>
                 <div className={styles.year} aria-hidden="true">
@@ -117,12 +129,14 @@ export function TimelineSection({ data }: TimelineSectionProps) {
                     {i === 0 && <Badge tone="brand">Khởi đầu</Badge>}
                     {i === last && <Badge tone="ink">Hiện tại</Badge>}
                   </div>
-                  <h3 id={`${chapterId(c.year)}-title`} className={styles.title} data-reveal="">
+                  <h3 id={`${ids[i]}-title`} className={styles.title} data-reveal="">
                     {c.title}
                   </h3>
-                  <p className={styles.chapterBody} data-reveal="">
-                    {c.body}
-                  </p>
+                  {c.body && (
+                    <p className={styles.chapterBody} data-reveal="">
+                      {c.body}
+                    </p>
+                  )}
                 </div>
               </div>
             </article>

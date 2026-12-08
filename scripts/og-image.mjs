@@ -3,7 +3,7 @@
  * Chụp ảnh OG mặc định từ trang dev /_styleguide/og bằng Chrome headless (font và màu thật của site):
  *
  *   npm run dev            # terminal khác
- *   node scripts/og-image.mjs [http://localhost:3000]
+ *   node scripts/og-image.mjs [http://localhost:3001]
  *
  * Kết quả: public/og-default.png (1200×630), được commit. Chạy lại khi đổi tiêu đề hero hoặc logo.
  * CHROME_PATH để chỉ định trình duyệt (mặc định Google Chrome trên macOS).
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = process.argv[2] ?? 'http://localhost:3000';
+const BASE = process.argv[2] ?? 'http://localhost:3001';
 const CHROME =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = join(ROOT, 'public/og-default.png');

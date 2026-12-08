@@ -1,19 +1,16 @@
 /**
- * Tag revalidate — NGUỒN DUY NHẤT cho tên tag. Webhook (`POST /api/revalidate`) và docs/WEBHOOK.md
- * dùng đúng các tên này. Tag tối đa 256 ký tự, mỗi fetch tối đa 128 tag (giới hạn của Next.js).
+ * Tag revalidate — NGUỒN DUY NHẤT cho tên tag, khớp đúng tag backend gửi qua webhook
+ * (`POST /api/revalidate`, docs/WEBHOOK.md): `site`, `posts`, `post:<slug>`, `categories`.
+ * Tag tối đa 256 ký tự, mỗi fetch tối đa 128 tag (giới hạn của Next.js).
  */
 export const cacheTags = {
   /** Mọi danh sách bài viết, sitemap, khối "Bài đăng mới". */
   posts: 'posts',
   /** Một bài viết cụ thể. */
   post: (slug: string) => `post:${slug}`,
-  /** Danh sách danh mục. */
+  /** Danh sách chuyên mục và số bài. */
   categories: 'categories',
-  /** Mọi trang landing lấy từ API. */
-  pages: 'pages',
-  /** Một trang landing cụ thể (theo slug content layer: home, team, journey, posts, booking). */
-  page: (slug: string) => `page:${slug}`,
-  /** Thông tin chung của site (header, footer, liên hệ). */
+  /** Mọi dữ liệu dựng từ `GET /site`: header, footer, liên hệ, các section landing lấy từ API. */
   site: 'site',
 } as const;
 

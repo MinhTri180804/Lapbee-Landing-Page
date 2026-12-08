@@ -1,18 +1,29 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { staticSource } from '@/content/adapters/static';
-import type { PageSource } from '@/content/adapters/types';
+import type { PageOverrides } from '@/content/adapters/site-overrides';
+import type { ApiSource, StaticSource } from '@/content/adapters/types';
 import { home } from '@/content/pages/home';
-import { ContentSourceError, resolvePageContent, usesApi } from '@/content/resolve';
+import {
+  ContentSourceError,
+  resolvePageContent,
+  resolveSiteSettings,
+  usesApi,
+} from '@/content/resolve';
 
-const remoteHero = {
-  ...home.sections.hero,
-  lead: 'Hero từ API',
-};
-
-function fakeApi(response: unknown): PageSource & { getPage: ReturnType<typeof vi.fn> } {
-  return { getPage: vi.fn(async () => response) };
+function fakeApi(
+  overrides: PageOverrides | null,
+  site: ApiSource['getSiteOverrides'] = async () => null,
+) {
+  return {
+    getPageOverrides: vi.fn(async () => overrides),
+    getSiteOverrides: vi.fn(site),
+  } satisfies ApiSource;
 }
+
+const heroLead: PageOverrides = {
+  sections: { hero: (local) => ({ ...local, lead: 'Hero từ API' }) },
+};
 
 describe('usesApi', () => {
   it('nhận biết cấu hình có dùng API', () => {
@@ -26,70 +37,90 @@ describe('usesApi', () => {
 
 describe('resolvePageContent', () => {
   it('toàn static: không gọi API', async () => {
-    const api = fakeApi({});
+    const api = fakeApi(heroLead);
     const page = await resolvePageContent(
       'home',
       { default: 'static' },
       { staticSource, apiSource: api },
     );
-    expect(api.getPage).not.toHaveBeenCalled();
+    expect(api.getPageOverrides).not.toHaveBeenCalled();
     expect(page.sections.hero.lead).toBe(home.sections.hero.lead);
   });
 
-  it('một section api: chỉ section đó lấy từ API, phần còn lại giữ static', async () => {
-    const remoteStats = { ...home.sections.stats, heading: 'Stats từ API' };
-    const api = fakeApi({ sections: { hero: remoteHero, stats: remoteStats } });
+  it('section api: ghi đè field backend có, giữ field tĩnh còn lại; section khác giữ static', async () => {
+    const api = fakeApi({
+      sections: {
+        ...heroLead.sections,
+        stats: (local) => ({ ...local, heading: 'Không được dùng' }),
+      },
+    });
     const page = await resolvePageContent(
       'home',
       { default: 'static', sections: { hero: 'api' } },
       { staticSource, apiSource: api },
     );
-    expect(api.getPage).toHaveBeenCalledWith('home');
+    expect(api.getPageOverrides).toHaveBeenCalledWith('home');
     expect(page.sections.hero.lead).toBe('Hero từ API');
-    // stats cấu hình static → bỏ qua dữ liệu từ API (kể cả khi API trả)
-    expect(page.sections.stats.heading).toBe(home.sections.stats.heading);
+    expect(page.sections.hero.photo).toEqual(home.sections.hero.photo); // field backend không có
+    expect(page.sections.stats.heading).toBe(home.sections.stats.heading); // stats là static
     expect(page.seo).toEqual(home.seo);
   });
 
-  it('seo api: lấy seo từ API', async () => {
-    const seo = { title: 'SEO từ API', description: 'Mô tả từ API' };
+  it('seo api: ghi đè title/description, field trống giữ bản tĩnh', async () => {
     const page = await resolvePageContent(
       'home',
       { default: 'static', seo: 'api' },
-      { staticSource, apiSource: fakeApi({ seo, sections: {} }) },
+      {
+        staticSource,
+        apiSource: fakeApi({ seo: { title: 'SEO từ API', description: undefined }, sections: {} }),
+      },
     );
     expect(page.seo.title).toBe('SEO từ API');
+    expect(page.seo.description).toBe(home.seo.description);
   });
 
-  it('section api nhưng API không trả section đó → throw', async () => {
+  it('backend chưa có nội dung (site chưa xuất bản) → nội dung tĩnh', async () => {
+    const page = await resolvePageContent(
+      'home',
+      { default: 'static', sections: { hero: 'api' } },
+      { staticSource, apiSource: fakeApi(null) },
+    );
+    expect(page.sections.hero.lead).toBe(home.sections.hero.lead);
+  });
+
+  it('section api nhưng backend không có dữ liệu cho section đó → throw', async () => {
     await expect(
       resolvePageContent(
         'home',
-        { default: 'static', sections: { hero: 'api' } },
+        { default: 'static', sections: { process: 'api' } },
         { staticSource, apiSource: fakeApi({ sections: {} }) },
       ),
-    ).rejects.toThrow(/home\.hero/);
+    ).rejects.toThrow(/home\.process/);
   });
 
-  it('API trả section sai schema → throw kèm đường dẫn field (không render nửa vời)', async () => {
+  it('dữ liệu backend sai ràng buộc → throw kèm đường dẫn field (không render nửa vời)', async () => {
     const error = await resolvePageContent(
       'home',
       { default: 'static', sections: { hero: 'api' } },
-      { staticSource, apiSource: fakeApi({ sections: { hero: { ...remoteHero, ctas: [] } } }) },
+      { staticSource, apiSource: fakeApi({ sections: { hero: (l) => ({ ...l, ctas: [] }) } }) },
     ).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ContentSourceError);
     expect(String(error)).toContain('sections.hero.ctas');
   });
 
   it('API lỗi → lỗi được ném tiếp (Next giữ bản cache cũ)', async () => {
-    const failing: PageSource = { getPage: () => Promise.reject(new Error('HTTP 500')) };
+    const failing: ApiSource = {
+      getPageOverrides: () => Promise.reject(new Error('HTTP 500')),
+      getSiteOverrides: () => Promise.reject(new Error('HTTP 500')),
+    };
     await expect(
       resolvePageContent('home', { default: 'api' }, { staticSource, apiSource: failing }),
     ).rejects.toThrow('HTTP 500');
   });
 
   it('nội dung tĩnh sai cấu trúc → lỗi chỉ rõ field', async () => {
-    const broken: PageSource = {
+    const broken: StaticSource = {
+      ...staticSource,
       getPage: async () => ({
         ...home,
         sections: { ...home.sections, stats: { heading: 'x', items: [] } },
@@ -99,8 +130,25 @@ describe('resolvePageContent', () => {
       resolvePageContent(
         'home',
         { default: 'static' },
-        { staticSource: broken, apiSource: fakeApi({}) },
+        { staticSource: broken, apiSource: fakeApi(null) },
       ),
     ).rejects.toThrow(/content\/pages\/home\.ts[\s\S]*sections\.stats\.items/);
+  });
+});
+
+describe('resolveSiteSettings', () => {
+  it('api: ghi đè field backend có, giữ phần còn lại (menu, giờ mở cửa dạng cấu trúc)', async () => {
+    const site = await resolveSiteSettings('api', {
+      staticSource,
+      apiSource: fakeApi(null, async () => ({ phone: '0909 000 000' })),
+    });
+    expect(site.phone).toBe('0909 000 000');
+    expect(site.nav.length).toBeGreaterThan(0);
+    expect(site.openingHours.opens).toBe('08:00');
+  });
+
+  it('api nhưng site chưa xuất bản → nội dung tĩnh', async () => {
+    const site = await resolveSiteSettings('api', { staticSource, apiSource: fakeApi(null) });
+    expect(site.phone).toBe('1900 0000');
   });
 });

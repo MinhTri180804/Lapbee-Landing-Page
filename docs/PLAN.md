@@ -1,6 +1,6 @@
 # PLAN — Website LAPBEE (Landing + Blog) · Next.js 16 · Vietnix shared hosting
 
-> Trạng thái: **ĐÃ DUYỆT (18.11.2026)** · câu hỏi mở đã được trả lời (mục 6) · GĐ3 xong & duyệt · GĐ5 xong & duyệt · GĐ6 xong & duyệt · GĐ7 xong, chờ duyệt (GĐ4 dời xuống sau GĐ8).
+> Trạng thái: **ĐÃ DUYỆT (18.11.2026)** · câu hỏi mở đã được trả lời (mục 6) · GĐ3 xong & duyệt · GĐ5 xong & duyệt · GĐ6 xong & duyệt · GĐ7 xong & duyệt · GĐ8 tích hợp backend xong, chờ duyệt (GĐ4 dời xuống sau GĐ8).
 
 ---
 
@@ -315,7 +315,50 @@ Giữ thứ tự gợi ý của bạn, chỉ điều chỉnh nhỏ: GĐ4 (deploy
 - **Hoàn thành khi:** view-source mỗi trang có title/description/canonical/OG/Twitter/JSON-LD hợp lệ (kiểm bằng Rich Results Test hoặc validator schema.org); `/sitemap.xml`, `/robots.txt` đúng; URL lạ → HTTP 404 kèm trang 404 của DS.
 - **Rủi ro:** `rewrites` + ISR: `revalidatePath` có thể cần đường dẫn route nội bộ (`/team`) thay vì URL công khai (`/doi-ngu`) → kiểm chứng, `lib/routes.ts` chuyển đổi tự động; `notFound()` trong ISR đôi khi trả 200 với dynamicParams — kiểm tra status thực tế bằng `curl -I` trên bản standalone.
 
-### GĐ8 — Revalidate endpoint
+### GĐ8 — Tích hợp backend `/public/v1` + webhook (duyệt 03.12.2026)
+
+> Thay cho GĐ8 cũ bên dưới. **Quyết định của bạn (03.12.2026):** eyebrow hero dùng text admin nhập (`showEyebrow=false` thì ẩn); tô màu code bằng **Shiki** phía server; thẻ đội ngũ hiện `bio` dưới vai trò; GĐ7 coi như đã duyệt. Nguồn: `design_handoff_lapbee_admin/docs/handoff/2026-12-03-landing-api-integration.md` và `lapbee-backend/openapi.json` 1.4.0 (backend là nguồn sự thật).
+> **Đổi so với brief:** webhook dùng chữ ký HMAC của backend (`X-Lapbee-Timestamp`, `X-Lapbee-Signature`, body `{ id, occurredAt, tags }`) thay cho header `x-revalidate-secret` + body `{ tags, paths }`.
+
+- **A. Schema + client** (`lib/api`): schema theo OpenAPI 1.4.0. Cụ thể:
+  - `cover` có thể null; thêm `date`, `kw`, `perPage`, `total`.
+  - `content` thành danh sách 10 loại khối; `seo.noindex`; slugs có `noindex`; categories có `id`, `description`.
+  - Bỏ `contentFormat`, `status`.
+  - Query đổi `category`/`limit` → `cat`/`perPage`.
+  - Đọc lỗi `application/problem+json` (ghi `code` vào log); 429 → `ApiHttpError` (log `Retry-After`).
+  - Tag: bỏ `pages`/`page:*`, mọi fetch `/site` gắn tag `site`.
+- **B. Content layer:** `apiSource` đọc `GET /site` rồi **ghi đè theo field** lên nội dung tĩnh. Field nào backend không có thì giữ bản tĩnh (ảnh hero, chip, tiêu đề section, link CTA).
+  - `home.hero` ← `h1a`/`h1b`/`h1hl`, thành `title = "h1a\nh1b h1hl."` giống preview của admin, `highlight = h1hl`; cùng `lead`, nhãn `cta1`/`cta2` (link: `/dat-lich`, `#dich-vu`) và eyebrow.
+  - `home.stats`, `home.services` (item), `team.members`, `journey.timeline`, thông tin site (tên, SĐT, email, giờ, địa chỉ), SEO mặc định.
+  - `sources.config`: các section trên và `site` chuyển sang `'api'`.
+  - Site chưa xuất bản (404) → dùng nội dung tĩnh (handoff yêu cầu). Lỗi khác vẫn throw (giữ cache cũ).
+  - `openingHours` dạng cấu trúc (dùng cho trạng thái mở cửa) vẫn tĩnh, vì backend chỉ có chuỗi `hours`.
+- **C. Nội dung bài:** bộ render server cho 10 loại khối (`components/blog/blocks/*`).
+  - Field HTML (`html`, `*Html`, ô bảng) chạy `sanitize-html` thêm một lần, whitelist nội dòng `b strong i em u s a mark code br`.
+  - `code` và `callout.title` là chữ thuần, React tự escape.
+  - `embed` → `<iframe>` lấy URL backend, có `sandbox`, `allow`, `loading="lazy"`.
+  - `heading` có `id = anchor`; mục lục hiện khi bài có từ 3 heading trở lên.
+  - Bỏ `marked` và bộ render markdown.
+  - `cover: null` → placeholder gạch chéo và ảnh OG mặc định; ngày hiển thị ưu tiên `date`.
+- **D. SEO:** sitemap bỏ bài `noindex`; `IMAGE_HOSTS` thêm `res.cloudinary.com` (+ host backend local khi dev).
+- **E. Icon:** thêm `tablet, printer, keyboard, battery-charging, server, wifi, mouse`.
+- **F. Webhook** `app/api/revalidate/route.ts`:
+  - Chỉ nhận `POST`; đọc raw body; kiểm HMAC-SHA256 bằng `timingSafeEqual`; lệch quá 300 giây → 401.
+  - zod body (`id`, `occurredAt`, `tags` ≤ 50); bỏ qua `id` đã xử lý; gọi `revalidateTag` cho từng tag. Chữ ký `revalidateTag` của Next 16 kiểm trong `node_modules/next` trước khi dùng.
+  - Mã trả về: sai chữ ký 401, body sai 400, xong 200. Không trả 5xx cho lỗi do request.
+  - Test: đúng, sai chữ ký, quá hạn, trùng `id`, body sai. Viết `docs/WEBHOOK.md` và `scripts/send-webhook.mjs` (gửi webhook có ký để thử).
+  - Trùng `id`: nhớ trong bộ nhớ mỗi instance. Gọi `revalidateTag` hai lần không gây hại, nên trùng giữa các instance Passenger chấp nhận được.
+- **G. Mock + inline:** `mocks/data` đổi sang hình dạng mới: thêm `site.json`; bài viết dùng khối, có đủ 10 loại và một bài HTML độc hại. `inline-mock` (preview Vercel) chạy theo.
+- **H. Dev:** backend dùng cổng 3000 → dev landing chuyển sang **3001** (`.claude/launch.json`, README).
+- **Hoàn thành khi:**
+  - lint, typecheck, test, build (`build:mock` và preview inline) đều đạt.
+  - Trang landing lấy dữ liệu từ `/site`; site 404 → nội dung tĩnh.
+  - 10 loại khối hiển thị đúng; HTML độc hại bị loại.
+  - Webhook ký đúng làm mới trang trên bản standalone, ký sai bị từ chối.
+  - Sitemap bỏ bài `noindex`.
+  - Nếu backend local đang chạy (cần token `lbp_…`): chạy thử với backend thật.
+
+### ~~GĐ8 — Revalidate endpoint~~ _(thay bằng GĐ8 tích hợp backend ở trên)_
 - **Việc:** `app/api/revalidate/route.ts` (chỉ POST — các method khác 405; `crypto.timingSafeEqual` trên buffer cùng độ dài/hash; zod body `{tags?: string[≤50], paths?: string[≤50]}`, tối thiểu 1 phần tử, tag/path regex hợp lệ; gọi `revalidateTag`/`revalidatePath` đúng chữ ký Next 16; trả `{revalidated:true,tags,paths,now}`; log 1 dòng không chứa secret; `dynamic = 'force-dynamic'`); `scripts/revalidate-test.sh`; `docs/WEBHOOK.md` (bảng sự kiện → tag: tạo bài `posts`; sửa bài `posts`,`post:<slug>`; xoá/ẩn bài `posts`,`post:<slug>`; đổi slug: cả slug cũ và mới; danh mục `categories`; trang landing `page:<slug>`; site settings `site`; ghi chú: `paths` dùng URL tiếng Việt công khai, ưu tiên dùng tags).
 - **Hoàn thành khi:** secret sai → 401; body sai → 400; đúng → 200; thêm bài trong mock + gọi webhook → bài xuất hiện ở list/chi tiết/sitemap mà không build lại (kiểm trên bản standalone).
 - **Rủi ro:** chữ ký `revalidateTag` Next 16 (profile `'max'` = stale-while-revalidate, request đầu sau webhook có thể vẫn thấy bản cũ) → kiểm trong `node_modules/next`, chọn cách cho "hết hạn ngay" (`{ expire: 0 }` nếu có) và ghi vào WEBHOOK.md.
@@ -381,12 +424,16 @@ Giữ thứ tự gợi ý của bạn, chỉ điều chỉnh nhỏ: GĐ4 (deploy
   - Bản standalone: 404 đúng cho bài nháp/không tồn tại/danh mục lạ/trang vượt quá; tắt mock → trang đã cache vẫn 200 (`x-nextjs-cache: HIT`), trang chưa cache và tìm kiếm → 500 (không render rỗng)
   - Trình duyệt: danh sách, danh mục, tìm kiếm qua form (cả không dấu), chi tiết (HTML, markdown, bài HTML độc hại đã được làm sạch), sao chép liên kết; 1280 và 375 không tràn ngang
   - Thêm `sanitize-html`, `marked`; ngoài plan: trường tuỳ chọn `total` của `GET /posts`
-- [x] GĐ7 — SEO · xong 18.11.2026, **chờ duyệt** ("OK giai đoạn 7")
+- [x] GĐ7 — SEO · xong 18.11.2026, duyệt 03.12.2026
   - lint ✓ · typecheck ✓ · format ✓ · test 51/51 ✓ · build ✓ (`npm run build:mock`, build sạch): `/sitemap.xml` ISR 1h, `/robots.txt`, icon tĩnh
   - Bản standalone (`SITE_URL=https://lapbee.example`): 10 trang có title/description/canonical (URL tiếng Việt)/OG/Twitter đúng, 1 h1, heading không nhảy cấp; JSON-LD Organization+WebSite (trang chủ), Article+BreadcrumbList (bài); sitemap 27 URL; robots đúng; URL lạ → 404 + trang 404; backend lỗi → 500 + trang lỗi, "Thử lại" hoạt động
   - Ảnh OG mặc định + icon sinh bằng script (`npm run og-image`, `npm run icons`); chưa chạy Rich Results Test (cần URL công khai)
 - [x] Ngoài plan (18.11.2026, theo yêu cầu): chế độ `MOCK_API_INLINE` để deploy preview lên Vercel cho khách xem (dữ liệu mẫu, tự noindex) — README "Preview trên Vercel"
-- [ ] GĐ8 — Revalidate endpoint + `docs/WEBHOOK.md`
+- [x] GĐ8 — Tích hợp backend `/public/v1` + webhook HMAC + `docs/WEBHOOK.md` · xong 03.12.2026, **chờ duyệt** ("OK giai đoạn 8")
+  - lint ✓ · typecheck ✓ · format ✓ · test 74/74 ✓ · build ✓ (`npm run build:mock` và preview `MOCK_API_INLINE`): mọi trang ISR 1h (header/footer đọc `/site`), `/api/revalidate` ƒ
+  - Bản standalone + mock: webhook ký đúng → lần tải sau thấy chữ hero, tiêu đề bài, SĐT footer mới; sai chữ ký / quá hạn → 401; trùng `id` → bỏ qua; GET → 405; site 404 → nội dung tĩnh; backend chết → giữ trang cũ
+  - Thêm `shiki`, bỏ `marked`; dev landing chuyển cổng 3001
+  - Chạy với backend thật (03.12.2026): build production đạt sau khi sửa lỗi field admin để trống (trích dẫn không người nói làm build dừng); 11 trang 200, ảnh `/media-files` qua next/image, webhook ký bằng secret thật → 200. Webhook do worker backend tự gửi sau khi admin xuất bản: landing nhận, trang chủ và trang Đội ngũ hiện tên mới ở lần tải sau; slug bài nháp/cũ trong tag → 404 đúng như backend
 - [ ] GĐ4 — Deploy thử Vietnix + `docs/DEPLOY.md` bản đầu _(dời xuống sau GĐ8 — 18.11.2026)_
 - [ ] GĐ9 — Hoàn thiện deploy
 - [ ] GĐ10 — Kiểm tra tổng thể
@@ -395,4 +442,4 @@ Giữ thứ tự gợi ý của bạn, chỉ điều chỉnh nhỏ: GĐ4 (deploy
 Làm đúng 1 giai đoạn → `npm run lint` · `npm run typecheck` · `npm run build` → báo kết quả + danh sách file + đối chiếu tiêu chí → tick bảng tiến độ → **dừng chờ "OK giai đoạn N"**. Phát hiện cần đổi plan → dừng, đề xuất, chờ duyệt.
 
 ## 9. Bước tiếp theo
-Chờ "OK giai đoạn 7" rồi mới bắt đầu **GĐ8 — Revalidate endpoint**.
+Chờ "OK giai đoạn 8" rồi mới bắt đầu **GĐ4 — Deploy thử Vietnix**.

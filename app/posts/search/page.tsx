@@ -57,7 +57,8 @@ export default async function SearchPage({ searchParams }: Props) {
   const { search } = listing;
   const result = q ? await getPosts(page, listing.pageSize, undefined, q) : null;
   // Số trang vượt quá kết quả (link cũ, sửa tay URL) → về trang 1 của cùng từ khoá.
-  if (result && page > result.totalPages) redirect(routes.search(q));
+  // Backend trả totalPages = 0 khi không có kết quả → trang 1 luôn hợp lệ (tránh redirect vòng).
+  if (result && page > Math.max(1, result.totalPages)) redirect(routes.search(q));
 
   return (
     <>

@@ -5,6 +5,10 @@ import type { Metadata } from 'next';
 import { getSiteSettings, type Seo } from '@/content';
 import { getServerEnv } from '@/lib/env';
 
+import { DEFAULT_OG_IMAGE } from './og';
+
+export { DEFAULT_OG_IMAGE };
+
 /**
  * Metadata của một trang từ `seo` (content layer hoặc blog API).
  *
@@ -14,13 +18,6 @@ import { getServerEnv } from '@/lib/env';
  * - URL tương đối (canonical, ảnh) được Next ghép với `metadataBase` = SITE_URL (đặt ở layout).
  * - `path` là URL công khai (tiếng Việt) lấy từ `routes` — không dùng route nội bộ `/team`, `/posts`.
  */
-
-/** Ảnh OG mặc định (public/og-default.png, 1200×630) — dùng khi trang/bài không có ảnh riêng. */
-export const DEFAULT_OG_IMAGE = {
-  url: '/og-default.png',
-  width: 1200,
-  height: 630,
-} as const;
 
 export type OgImage = { url: string; width?: number; height?: number; alt?: string };
 

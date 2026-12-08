@@ -58,7 +58,7 @@ describe('apiGet', () => {
       query: { q: 'pin', page: 2, x: undefined },
     });
     const [url, init] = fetchMock.mock.calls[0]!;
-    expect(url).toBe('http://localhost:4010/x?q=pin&page=2');
+    expect(url).toBe('http://localhost:4010/public/v1/x?q=pin&page=2');
     expect(init.cache).toBe('no-store');
     expect(init.next).toBeUndefined();
   });

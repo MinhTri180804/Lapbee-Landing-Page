@@ -22,21 +22,22 @@ import { cacheTags } from './tags';
  */
 
 /**
- * `GET /posts?page=&limit=&category=&q=` — mới nhất trước.
- * - Danh sách / danh mục: tag `posts`, revalidate 3600s.
+ * `GET /posts?cat=&q=&page=&perPage=` — `featured` lên đầu, rồi mới nhất trước.
+ * - Danh sách / chuyên mục: tag `posts`, revalidate 3600s.
  * - Có `q` (tìm kiếm): không cache — từ khoá tuỳ ý, cache sẽ phình vô hạn trên ổ đĩa.
+ * `cat` sai mẫu slug → backend 400; đúng mẫu nhưng không tồn tại → danh sách rỗng.
  */
 export const getPosts = cache(
-  async (page = 1, limit = 10, category?: string, q?: string): Promise<TPostList> =>
+  async (page = 1, perPage = 8, cat?: string, q?: string): Promise<TPostList> =>
     apiGet('/posts', {
       schema: PostListResponse,
       tags: [cacheTags.posts],
       revalidate: q ? 0 : undefined,
-      query: { page, limit, category, q },
+      query: { page, perPage, cat, q },
     }),
 );
 
-/** `GET /posts/:slug` — tags `posts`, `post:<slug>`. Trang tự kiểm tra `status`. */
+/** `GET /posts/:slug` — tags `posts`, `post:<slug>`. Bài nháp/đã gỡ/slug cũ → 404 (`ApiNotFoundError`). */
 export const getPost = cache(async (slug: string): Promise<TPost> =>
   apiGet(`/posts/${encodeURIComponent(slug)}`, {
     schema: Post,
@@ -44,7 +45,7 @@ export const getPost = cache(async (slug: string): Promise<TPost> =>
   }),
 );
 
-/** `GET /posts/slugs` — tag `posts`. Dùng cho generateStaticParams và sitemap (GĐ7). */
+/** `GET /posts/slugs` — tag `posts`, sắp `updatedAt` giảm dần, có `noindex` (sitemap bỏ bài noindex). */
 export const getPostSlugs = cache(async (): Promise<TPostSlug[]> => {
   const { items } = await apiGet('/posts/slugs', {
     schema: PostSlugsResponse,
@@ -53,14 +54,11 @@ export const getPostSlugs = cache(async (): Promise<TPostSlug[]> => {
   return items;
 });
 
-/**
- * `GET /categories` — tags `categories` và `posts` (số bài mỗi danh mục đổi khi đăng/xoá bài,
- * nên webhook gửi `posts` cũng làm mới danh mục).
- */
+/** `GET /categories` — tag `categories` (backend gửi tag này cả khi số bài đổi). */
 export const getCategories = cache(async (): Promise<TCategory[]> => {
   const { items } = await apiGet('/categories', {
     schema: CategoryListResponse,
-    tags: [cacheTags.categories, cacheTags.posts],
+    tags: [cacheTags.categories],
   });
   return items;
 });

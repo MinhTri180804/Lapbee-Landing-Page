@@ -28,10 +28,16 @@ export const Href = z
 
 /** Ảnh có kích thước cố định (next/image cần width/height để tránh nhảy layout). */
 export const Image = z.object({
-  /** "/images/…" (trong public/) hoặc URL https từ backend. */
-  src: z.string().refine((v) => v.startsWith('/') || v.startsWith('https://'), {
-    message: 'src phải là /đường-dẫn trong public/ hoặc URL https://',
-  }),
+  /** "/images/…" (trong public/), URL https từ backend, hoặc http://localhost (backend chạy local). */
+  src: z
+    .string()
+    .refine(
+      (v) =>
+        /^\/(?!\/)/.test(v) ||
+        v.startsWith('https://') ||
+        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v),
+      { message: 'src phải là /đường-dẫn trong public/, URL https:// hoặc http://localhost' },
+    ),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   alt: z.string().trim(),
@@ -43,8 +49,8 @@ export const Image = z.object({
  */
 export const Photo = z.object({
   image: Image.nullable(),
-  /** Nhãn mono trên placeholder / chú thích ảnh, vd. "ẢNH XƯỞNG SỬA CHỮA". */
-  label: Text,
+  /** Nhãn mono trên placeholder / chú thích ảnh, vd. "ẢNH XƯỞNG SỬA CHỮA". Trống được (admin không bắt buộc). */
+  label: z.string().trim(),
 });
 
 export const Cta = z.object({

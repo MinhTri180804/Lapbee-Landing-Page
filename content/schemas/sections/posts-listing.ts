@@ -38,6 +38,15 @@ export const PostArticleSection = z.object({
   author: Text,
   copyLinkLabel: Text,
   copiedLabel: Text,
+  /** Nhãn placeholder khi bài không có ảnh bìa. */
+  coverPlaceholder: Text,
+  /** Tiêu đề mục lục (hiện khi bài có từ 3 heading). */
+  tocLabel: Text,
+  /** Trình đọc màn hình: trạng thái mục checklist. */
+  checklistDone: Text,
+  checklistTodo: Text,
+  /** Tiêu đề iframe nội dung nhúng (video, CodePen…). */
+  embedTitle: Text,
   /** Khối kêu gọi cuối bài. */
   cta: z.object({ title: Text, body: Text, cta: Cta }),
 });

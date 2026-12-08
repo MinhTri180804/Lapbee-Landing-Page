@@ -43,6 +43,11 @@ export const posts = {
       author: 'Đội kỹ thuật LAPBEE',
       copyLinkLabel: 'Sao chép liên kết',
       copiedLabel: 'Đã sao chép liên kết',
+      coverPlaceholder: 'ẢNH MINH HOẠ',
+      tocLabel: 'Mục lục',
+      checklistDone: 'Đã xong',
+      checklistTodo: 'Chưa xong',
+      embedTitle: 'Nội dung nhúng',
       cta: {
         title: 'Máy bạn có dấu hiệu tương tự?',
         body: 'Kiểm tra và báo giá miễn phí.',

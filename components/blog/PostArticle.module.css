@@ -37,14 +37,6 @@
 }
 .cover {
   margin-top: 32px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--ink-100);
-}
-.cover img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* Nội dung bài (HTML đã sanitize) — chỉ style theo thẻ vì không có class. */
@@ -79,6 +71,10 @@
   padding-left: 1.4em;
 }
 .prose :where(li + li) {
+  margin-top: 6px;
+}
+/* Danh sách lồng: sát mục cha hơn danh sách cấp 1. */
+.prose :where(li > ul, li > ol) {
   margin-top: 6px;
 }
 .prose :where(a) {

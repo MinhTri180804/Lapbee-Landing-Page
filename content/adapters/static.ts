@@ -6,12 +6,12 @@ import { team } from '../pages/team';
 import type { PageSlug } from '../schemas/pages';
 import { site } from '../site';
 
-import type { PageSource, SiteSource } from './types';
+import type { StaticSource } from './types';
 
 const staticPages: Record<PageSlug, unknown> = { home, team, journey, posts, booking };
 
 /** Nội dung nằm trong repo. Không gọi mạng. */
-export const staticSource: PageSource & SiteSource = {
+export const staticSource: StaticSource = {
   getPage: async (slug) => staticPages[slug],
   getSite: async () => site,
 };

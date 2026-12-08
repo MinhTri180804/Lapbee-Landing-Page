@@ -25,7 +25,7 @@ export function PrinciplesSection({ data }: PrinciplesSectionProps) {
         </div>
         <ul className={styles.grid}>
           {data.items.map((item, i) => (
-            <li key={item.title} className={styles.card} data-reveal="">
+            <li key={i} className={styles.card} data-reveal="">
               <div className={styles.top}>
                 <span className={styles.icon}>
                   <Icon name={item.icon} size={28} />
@@ -35,11 +35,13 @@ export function PrinciplesSection({ data }: PrinciplesSectionProps) {
                 </span>
               </div>
               <h3 className={styles.cardTitle}>{item.title}</h3>
-              <p className={styles.body}>{item.body}</p>
-              <p className={styles.proof}>
-                <Icon name="check" size={16} />
-                {item.proof}
-              </p>
+              {item.body && <p className={styles.body}>{item.body}</p>}
+              {item.proof && (
+                <p className={styles.proof}>
+                  <Icon name="check" size={16} />
+                  {item.proof}
+                </p>
+              )}
             </li>
           ))}
         </ul>

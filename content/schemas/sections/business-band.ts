@@ -10,5 +10,6 @@ export const BusinessBandSection = z.object({
   cta: Cta,
   /** Hiện nút gọi hotline (số lấy từ SiteSettings). */
   showPhone: z.boolean(),
-  points: z.array(Text).min(1).max(8),
+  /** Không giới hạn trên (backend không giới hạn). */
+  points: z.array(Text).min(1),
 });

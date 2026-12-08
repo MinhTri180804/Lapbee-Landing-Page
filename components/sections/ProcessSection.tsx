@@ -96,7 +96,7 @@ export function ProcessSection({ data }: ProcessSectionProps) {
             const done = i < active;
             return (
               <li
-                key={step.title}
+                key={i}
                 ref={(el) => {
                   itemRefs.current[i] = el;
                 }}
@@ -110,7 +110,7 @@ export function ProcessSection({ data }: ProcessSectionProps) {
                 <div className={styles.card}>
                   <div className={styles.cardHead}>
                     <span className="lb-label">Bước {pad2(i + 1)}</span>
-                    <span className={styles.meta}>{step.meta}</span>
+                    {step.meta && <span className={styles.meta}>{step.meta}</span>}
                   </div>
                   <div className={styles.cardBody}>
                     <span className={styles.icon}>
@@ -118,7 +118,7 @@ export function ProcessSection({ data }: ProcessSectionProps) {
                     </span>
                     <div>
                       <h3 className={styles.stepTitle}>{step.title}</h3>
-                      <p className={styles.stepBody}>{step.body}</p>
+                      {step.body && <p className={styles.stepBody}>{step.body}</p>}
                     </div>
                   </div>
                 </div>

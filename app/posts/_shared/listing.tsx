@@ -74,7 +74,8 @@ export async function PostsListingView({
   const [{ sections }, categories] = await Promise.all([getPageContent('posts'), getCategories()]);
   const { listing } = sections;
   const result = await getPosts(page, listing.pageSize, category?.slug);
-  if (page > result.totalPages) notFound();
+  // totalPages = 0 khi chuyên mục chưa có bài → trang 1 vẫn hiển thị (danh sách rỗng), trang sau 404.
+  if (page > Math.max(1, result.totalPages)) notFound();
 
   const hrefFor = category
     ? (n: number) => routes.category(category.slug, n)

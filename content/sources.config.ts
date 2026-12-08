@@ -4,12 +4,17 @@ import type { PageSlug, SectionKey } from './schemas/pages';
  * ┌──────────────────────────────────────────────────────────────────────────┐
  * │ NƠI DUY NHẤT chọn nguồn nội dung cho trang landing.                       │
  * │ 'static' → đọc từ content/pages/*.ts (SSG thuần, không gọi mạng)          │
- * │ 'api'    → lấy từ GET /pages/:slug (ISR, tag page:<slug>, revalidate 1h)  │
+ * │ 'api'    → ghi đè field backend có từ GET /site (ISR, tag site, 1h)       │
  * └──────────────────────────────────────────────────────────────────────────┘
  *
- * Chuyển một section sang API: thêm `sections: { <key>: 'api' }` cho trang đó.
- * Ví dụ: home: { default: 'static', sections: { hero: 'api' } }
- * Hướng dẫn đầy đủ: docs/CONTENT_LAYER.md
+ * Backend (`/public/v1/site`, OpenAPI 1.8.0) có:
+ *   - home: SEO, hero (chữ, nhãn nút, eyebrow, ảnh), số liệu, dịch vụ (tiêu đề + mục), quy trình,
+ *     khối doanh nghiệp, tiêu đề + số bài của "Bài đăng mới";
+ *   - team: SEO, hero, đội ngũ, nguyên tắc;  journey: SEO, hero, mốc hành trình, thẻ CTA;
+ *   - thông tin liên hệ chung.
+ * Cách ghép từng field: content/adapters/site-overrides.ts. Link/icon nút và chip hero luôn tĩnh.
+ * Trang posts, booking không có API (backend cố ý không quản nhãn giao diện) → chỉ 'static'.
+ * Site chưa xuất bản (404) → mọi phần dùng nội dung tĩnh. Hướng dẫn: docs/CONTENT_LAYER.md
  */
 
 export type ContentSource = 'static' | 'api';
@@ -30,11 +35,30 @@ export type SourcesConfig = {
 };
 
 export const sources: SourcesConfig = {
-  site: 'static',
+  site: 'api',
   pages: {
-    home: { default: 'static' },
-    team: { default: 'static' },
-    journey: { default: 'static' },
+    home: {
+      default: 'static',
+      seo: 'api',
+      sections: {
+        hero: 'api',
+        stats: 'api',
+        services: 'api',
+        process: 'api',
+        business: 'api',
+        latestPosts: 'api',
+      },
+    },
+    team: {
+      default: 'static',
+      seo: 'api',
+      sections: { hero: 'api', members: 'api', principles: 'api' },
+    },
+    journey: {
+      default: 'static',
+      seo: 'api',
+      sections: { hero: 'api', timeline: 'api', ctaBanner: 'api' },
+    },
     posts: { default: 'static' },
     booking: { default: 'static' },
   },

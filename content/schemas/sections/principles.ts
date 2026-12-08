@@ -12,11 +12,12 @@ export const PrinciplesSection = z.object({
       z.object({
         icon: IconName,
         title: Text,
-        body: Text,
-        /** Dòng "bằng chứng" có dấu check, vd. "Phiếu báo giá có chữ ký". */
-        proof: Text,
+        /** Admin có thể để trống → không render. */
+        body: Text.optional(),
+        /** Dòng "bằng chứng" có dấu check, vd. "Phiếu báo giá có chữ ký". Trống → không render. */
+        proof: Text.optional(),
       }),
     )
-    .min(1)
-    .max(6),
+    // Không giới hạn trên (backend không giới hạn).
+    .min(1),
 });

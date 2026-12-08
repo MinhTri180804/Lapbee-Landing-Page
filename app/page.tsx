@@ -35,7 +35,7 @@ export default async function HomePage() {
       <JsonLd data={[organizationJsonLd(site, siteUrl), websiteJsonLd(site, siteUrl)]} />
       <HeroSection
         data={sections.hero}
-        eyebrow={<OpenStatus hours={site.openingHours} hoursLabel={hoursRange(site)} />}
+        liveStatus={<OpenStatus hours={site.openingHours} hoursLabel={hoursRange(site)} />}
       />
       <StatsSection data={sections.stats} />
       <ServicesSection data={sections.services} />
