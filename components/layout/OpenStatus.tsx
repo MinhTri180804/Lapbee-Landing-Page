@@ -1,6 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 
 import { Icon } from '@/components/ui/Icon';
 import { cx } from '@/components/ui/cx';
@@ -30,7 +37,8 @@ const CLOSE_DELAY = 150;
 
 /**
  * Một dòng "Đang nhận máy · 08:00 – 20:00" theo khung giờ của HÔM NAY (giờ Việt Nam), kèm icon:
- * rê chuột / focus / chạm vào icon → bảng 7 ngày, ngày nghỉ và lý do nghỉ.
+ * rê chuột vào dòng (hoặc focus icon) → bảng 7 ngày, ngày nghỉ và lý do nghỉ; bấm / chạm icon để
+ * bật tắt.
  * HTML tĩnh hiển thị "Giờ mở cửa" (đúng mọi lúc); trình duyệt tính trạng thái thật sau khi tải
  * và mỗi phút — trang vẫn là SSG, không phụ thuộc giờ lúc build.
  */
@@ -86,28 +94,34 @@ export function OpenStatus({
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setHovered(false), CLOSE_DELAY);
   };
+  // Chỉ chuột thật mở/đóng theo hover; chạm (touch/pen) dùng nút icon, tránh vừa mở vừa đóng.
+  const pointerEnter = (e: ReactPointerEvent) => e.pointerType === 'mouse' && enter();
+  const pointerLeave = (e: ReactPointerEvent) => e.pointerType === 'mouse' && leave();
+  // Bấm icon: đang mở (do hover hay đã ghim) → đóng; đang đóng → ghim mở.
+  const toggle = () => (open ? close() : setPinned(true));
 
   const rows = openingRows(hours) ?? [];
   const label = statusLine(status, openLabel?.trim() || undefined);
 
   return (
     <div ref={rootRef} className={cx(styles.status, className)}>
-      <span className={cx(styles.dot, status?.open && styles.live)} aria-hidden="true" />
-      <span className={cx('lb-label', styles.label)}>{label}</span>
-      <button
-        type="button"
-        className={styles.trigger}
-        aria-label="Giờ mở cửa từng ngày"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setPinned((p) => !p)}
-        onMouseEnter={enter}
-        onMouseLeave={leave}
-        onFocus={enter}
-        onBlur={leave}
-      >
-        <Icon name="info" size={14} />
-      </button>
+      {/* Rê chuột vào cả dòng (chấm, chữ, icon) → hiện bảng chi tiết. */}
+      <span className={styles.line} onPointerEnter={pointerEnter} onPointerLeave={pointerLeave}>
+        <span className={cx(styles.dot, status?.open && styles.live)} aria-hidden="true" />
+        <span className={cx('lb-label', styles.label)}>{label}</span>
+        <button
+          type="button"
+          className={styles.trigger}
+          aria-label="Giờ mở cửa từng ngày"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={toggle}
+          onFocus={enter}
+          onBlur={leave}
+        >
+          <Icon name="info" size={14} />
+        </button>
+      </span>
       <div
         id={panelId}
         role="region"
@@ -118,8 +132,8 @@ export function OpenStatus({
           align === 'end' && styles.end,
         )}
         hidden={!open}
-        onMouseEnter={enter}
-        onMouseLeave={leave}
+        onPointerEnter={pointerEnter}
+        onPointerLeave={pointerLeave}
       >
         <p className={cx('lb-label', styles.panelTitle)}>Giờ mở cửa</p>
         <ul className={styles.days}>

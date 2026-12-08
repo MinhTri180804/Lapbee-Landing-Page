@@ -5,6 +5,13 @@
   align-items: center;
   color: var(--fg-2);
 }
+/* Vùng hover: chấm + chữ + icon, không chiếm phần trống bên phải dòng. */
+.line {
+  display: inline-flex;
+  gap: inherit;
+  align-items: inherit;
+  cursor: default;
+}
 /* Chữ lấy màu của dòng → nơi dùng (vd. footer band tối) đổi màu bằng `className`. */
 .status .label {
   color: inherit;
