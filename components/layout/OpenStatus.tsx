@@ -18,8 +18,10 @@ type OpenStatusProps = {
   hours: OpeningHours;
   /** Nhãn khi đang mở (vd. eyebrow admin nhập); mặc định "Đang nhận máy". */
   openLabel?: string;
-  /** Bảng chi tiết mở xuống dưới (mặc định) hay lên trên (vd. cuối menu mobile). */
+  /** Bảng chi tiết mở xuống dưới (mặc định) hay lên trên (vd. cuối menu mobile, footer). */
   placement?: 'bottom' | 'top';
+  /** Canh bảng theo mép trái (mặc định) hay mép phải của dòng (cột sát phải, như footer). */
+  align?: 'start' | 'end';
   className?: string;
 };
 
@@ -32,7 +34,13 @@ const CLOSE_DELAY = 150;
  * HTML tĩnh hiển thị "Giờ mở cửa" (đúng mọi lúc); trình duyệt tính trạng thái thật sau khi tải
  * và mỗi phút — trang vẫn là SSG, không phụ thuộc giờ lúc build.
  */
-export function OpenStatus({ hours, openLabel, placement = 'bottom', className }: OpenStatusProps) {
+export function OpenStatus({
+  hours,
+  openLabel,
+  placement = 'bottom',
+  align = 'start',
+  className,
+}: OpenStatusProps) {
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -85,7 +93,7 @@ export function OpenStatus({ hours, openLabel, placement = 'bottom', className }
   return (
     <div ref={rootRef} className={cx(styles.status, className)}>
       <span className={cx(styles.dot, status?.open && styles.live)} aria-hidden="true" />
-      <span className="lb-label">{label}</span>
+      <span className={cx('lb-label', styles.label)}>{label}</span>
       <button
         type="button"
         className={styles.trigger}
@@ -104,7 +112,11 @@ export function OpenStatus({ hours, openLabel, placement = 'bottom', className }
         id={panelId}
         role="region"
         aria-label="Giờ mở cửa từng ngày"
-        className={cx(styles.panel, placement === 'top' && styles.top)}
+        className={cx(
+          styles.panel,
+          placement === 'top' && styles.top,
+          align === 'end' && styles.end,
+        )}
         hidden={!open}
         onMouseEnter={enter}
         onMouseLeave={leave}
