@@ -56,6 +56,10 @@
 span.contact {
   color: var(--band-fg-2);
 }
+/* Dòng trạng thái giờ mở cửa (OpenStatus) — màu theo band tối ở cả hai theme. */
+.list .status {
+  color: var(--band-fg-2);
+}
 .bottom {
   border-top: 1px solid var(--band-border);
   margin-top: 56px;
@@ -92,6 +96,9 @@ span.contact {
   }
   span.contact {
     padding: 8px 0;
+  }
+  .list .status {
+    min-height: 44px;
   }
 }
 @media (max-width: 560px) {

@@ -7,11 +7,11 @@ import type { PageSlug, SectionKey } from './schemas/pages';
  * │ 'api'    → ghi đè field backend có từ GET /site (ISR, tag site, 1h)       │
  * └──────────────────────────────────────────────────────────────────────────┘
  *
- * Backend (`/public/v1/site`, OpenAPI 1.8.0) có:
+ * Backend (`/public/v1/site`, OpenAPI 1.9.1) có:
  *   - home: SEO, hero (chữ, nhãn nút, eyebrow, ảnh), số liệu, dịch vụ (tiêu đề + mục), quy trình,
  *     khối doanh nghiệp, tiêu đề + số bài của "Bài đăng mới";
  *   - team: SEO, hero, đội ngũ, nguyên tắc;  journey: SEO, hero, mốc hành trình, thẻ CTA;
- *   - thông tin liên hệ chung.
+ *   - thông tin liên hệ chung, giờ hoạt động (chuỗi `hours` + `openingHours` từng ngày).
  * Cách ghép từng field: content/adapters/site-overrides.ts. Link/icon nút và chip hero luôn tĩnh.
  * Trang posts, booking không có API (backend cố ý không quản nhãn giao diện) → chỉ 'static'.
  * Site chưa xuất bản (404) → mọi phần dùng nội dung tĩnh. Hướng dẫn: docs/CONTENT_LAYER.md

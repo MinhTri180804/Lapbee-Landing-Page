@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { SectionData } from '@/content';
+import { OpeningHoursTable } from '@/components/layout/OpeningHoursTable';
 import { telHref, type ContactInfo } from '@/components/layout/types';
 import { Icon } from '@/components/ui/Icon';
 import type { IconName } from '@/components/ui/icons';
@@ -13,7 +14,7 @@ type BookingContactSectionProps = {
   contact: ContactInfo;
 };
 
-/** Cột liên hệ cạnh form: hotline, địa chỉ, giờ làm việc, bản đồ (placeholder). */
+/** Cột liên hệ cạnh form: hotline, địa chỉ, giờ làm việc (kèm bảng 7 ngày), bản đồ (placeholder). */
 export function BookingContactSection({ data, contact }: BookingContactSectionProps) {
   const rows: Array<{ icon: IconName; label: string; value: ReactNode }> = [
     {
@@ -30,7 +31,16 @@ export function BookingContactSection({ data, contact }: BookingContactSectionPr
         </a>
       ),
     },
-    { icon: 'clock', label: data.hoursLabel, value: contact.hours },
+    {
+      icon: 'clock',
+      label: data.hoursLabel,
+      // Có giờ từng ngày → bảng 7 ngày (đủ thông tin, không lặp chuỗi dài); null → chuỗi `hours`.
+      value: contact.openingHours ? (
+        <OpeningHoursTable hours={contact.openingHours} />
+      ) : (
+        contact.hours
+      ),
+    },
   ];
   return (
     <aside className={styles.contact} aria-labelledby="booking-contact-title">

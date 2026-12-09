@@ -44,7 +44,7 @@ content/sources.config.ts┘    (content/resolve.ts) └─ 'api'    → GET /si
 | `content/resolve.ts`                 | Lõi: đọc nguồn, áp phần ghi đè, validate                                    |
 | `content/index.ts`                   | API công khai: `getPageContent`, `getSiteSettings`, kiểu dữ liệu            |
 | `lib/api/client.ts`                  | `apiGet()` — base URL, token, timeout 8s, cache, tags, lỗi, zod             |
-| `lib/api/site.ts` · `schemas.ts`     | `GET /site` và schema zod theo OpenAPI 1.8.0 của backend                    |
+| `lib/api/site.ts` · `schemas.ts`     | `GET /site` và schema zod theo OpenAPI 1.9.1 của backend                    |
 | `lib/api/tags.ts`                    | Tên tag revalidate (nguồn duy nhất)                                         |
 | `mocks/server.mjs` · `handler.mjs`   | Mock backend `/public/v1` (dữ liệu `mocks/data/site.json`, `posts.json`)    |
 
@@ -119,11 +119,12 @@ Ghi chú kỹ thuật (Next 16, đã kiểm trong `node_modules/next`): cache `f
 
 ## 7. Hợp đồng API
 
-Nguồn sự thật: `lapbee-backend/openapi.json` (1.8.0), phần `/public/v1`. Schema zod tương ứng: `lib/api/schemas.ts`.
+Nguồn sự thật: `lapbee-backend/openapi.json` (1.9.1), phần `/public/v1`. Schema zod tương ứng: `lib/api/schemas.ts`.
 
 - `API_BASE_URL` = `<origin backend>/public/v1`; header `Authorization: Bearer lbp_…` (`API_TOKEN`).
 - Route dùng: `GET /site`, `GET /categories`, `GET /posts?cat=&q=&page=&perPage=`, `GET /posts/:slug`, `GET /posts/slugs`.
 - Lỗi RFC 9457 (`application/problem+json`, field `code`). Giới hạn 600 request/phút cho mỗi token + IP.
+- Giờ hoạt động (1.9.x): `settings.hours` là chuỗi sẵn để hiện (footer, liên hệ); `settings.openingHours` (7 ngày mon → sun, hoặc `null`) → trạng thái "Đang nhận máy / Đã đóng cửa" và bảng 7 ngày ở trang Đặt lịch, tính ở client theo `openingHours.timezone` (`lib/opening-hours.ts`), không theo giờ máy người xem. `null` → không hiện bảng/trạng thái, không rơi về giờ tĩnh. `eyebrowShowHours` → eyebrow hero là `${eyebrow} · ${hours}`.
 - Ảnh (`PublicImage`): Cloudinary (`res.cloudinary.com`, luôn được phép) hoặc `http://localhost:<port>/media-files/…` khi backend chạy local (host của `API_BASE_URL`).
 
 ## 8. Hướng dẫn: thêm một field/section lấy từ backend

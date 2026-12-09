@@ -144,7 +144,7 @@ describe('resolveSiteSettings', () => {
     });
     expect(site.phone).toBe('0909 000 000');
     expect(site.nav.length).toBeGreaterThan(0);
-    expect(site.openingHours.opens).toBe('08:00');
+    expect(site.openingHours?.days[0]).toMatchObject({ day: 'mon', open: '08:00', close: '20:00' });
   });
 
   it('api nhưng site chưa xuất bản → nội dung tĩnh', async () => {

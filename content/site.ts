@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 
+import { DAYS } from '@/lib/opening-hours';
 import { routes } from '@/lib/routes';
 
 import type { SiteSettings } from './schemas/site';
@@ -19,9 +20,14 @@ export const site = {
   mapUrl: 'https://maps.google.com/?q=123+%C4%90%C6%B0%E1%BB%9Dng+M%E1%BA%ABu%2C+Qu%E1%BA%ADn+1',
   hours: '08:00 – 20:00, Thứ 2 – Chủ nhật',
   openingHours: {
-    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '08:00',
-    closes: '20:00',
+    timezone: 'Asia/Ho_Chi_Minh',
+    days: DAYS.map((day) => ({
+      day,
+      isOpen: true,
+      open: '08:00',
+      close: '20:00',
+      closedReason: '',
+    })),
   },
   nav: [
     { href: routes.home(), label: 'Trang chủ', description: 'Dịch vụ & quy trình' },

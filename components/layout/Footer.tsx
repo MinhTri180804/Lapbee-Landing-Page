@@ -4,6 +4,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Wordmark } from '@/components/ui/Wordmark';
 
 import styles from './Footer.module.css';
+import { OpenStatus } from './OpenStatus';
 import { telHref, type ContactInfo, type NavItem } from './types';
 
 export type FooterProps = {
@@ -53,10 +54,20 @@ export function Footer({ nav, contact, about, copyright, since }: FooterProps) {
                 <Icon name="map-pin" size={16} />
                 {contact.address}
               </a>
-              <span className={styles.contact}>
-                <Icon name="clock" size={16} />
-                {contact.hours}
-              </span>
+              {contact.openingHours ? (
+                // Một dòng theo hôm nay + icon → bảng 7 ngày (mở lên trên, canh mép phải).
+                <OpenStatus
+                  hours={contact.openingHours}
+                  placement="top"
+                  align="end"
+                  className={styles.status}
+                />
+              ) : (
+                <span className={styles.contact}>
+                  <Icon name="clock" size={16} />
+                  {contact.hours}
+                </span>
+              )}
             </address>
           </div>
         </div>

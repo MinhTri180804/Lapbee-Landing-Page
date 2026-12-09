@@ -1,5 +1,5 @@
 /**
- * Logic route JSON của mock backend, mô phỏng `/public/v1` (lapbee-backend OpenAPI 1.8.0).
+ * Logic route JSON của mock backend, mô phỏng `/public/v1` (lapbee-backend OpenAPI 1.9.1).
  * Dùng chung cho:
  *   - mocks/server.mjs (HTTP server cổng 4010, đọc dữ liệu từ đĩa mỗi request)
  *   - lib/api/inline-mock.ts (MOCK_API_INLINE=true: dữ liệu đóng gói sẵn, không cần mạng —

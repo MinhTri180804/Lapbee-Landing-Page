@@ -4,7 +4,7 @@
  *
  *   node mocks/server.mjs                 # cổng 4010 (MOCK_PORT để đổi; 0 = cổng ngẫu nhiên)
  *
- * Mô phỏng backend `/public/v1` (lapbee-backend OpenAPI 1.8.0). API_BASE_URL = http://localhost:4010/public/v1
+ * Mô phỏng backend `/public/v1` (lapbee-backend OpenAPI 1.9.1). API_BASE_URL = http://localhost:4010/public/v1
  *   GET  /health                          → { ok: true }
  *   GET  /public/v1/site                  → mocks/data/site.json (404 NOT_FOUND nếu không có file)
  *   GET  /public/v1/categories            → { items: { id, slug, name, description, count }[] }
