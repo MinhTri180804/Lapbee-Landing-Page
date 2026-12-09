@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 48px;
-  align-items: end;
+  align-items: start;
 }
 .label {
   color: var(--band-accent);
